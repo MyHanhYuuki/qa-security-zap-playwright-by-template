@@ -1,0 +1,25 @@
+{
+  "mode": "baseline",
+  "active": false,
+  "draft": false,
+  "feature": "juice-shop-basket-authz-api",
+  "target": "http://127.0.0.1:3000",
+  "scannedUrl": "http://host.docker.internal:3000",
+  "image": "ghcr.io/zaproxy/zaproxy:stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "imageDigest": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "network": "host-alias",
+  "rulesFile": "security/zap/rules.tsv",
+  "roeApproved": "2026-12-19",
+  "roeUntil": "2027-01-02",
+  "startedAt": "2026-12-19T16:15:43.864Z",
+  "durationSec": 130,
+  "exitCode": 0,
+  "timedOut": false,
+  "targetsFrom": "qa-targets.json",
+  "command": "docker run --rm --name zap-juice-shop-basket-authz-api-20261219t161543z --add-host host.docker.internal:host-gateway -v <run folder>:/zap/wrk/:rw -t ghcr.io/zaproxy/zaproxy:stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c zap-baseline.py -t http://host.docker.internal:3000 -m 1 -c rules.tsv -r report.html -J report.json -T 5 -I",
+  "alertsByRisk": {
+    "Medium": 2,
+    "Low": 3,
+    "Informational": 3
+  }
+}

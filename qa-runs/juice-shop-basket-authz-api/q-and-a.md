@@ -55,6 +55,7 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời �
 | HITL #1 | orchestrator (agent AI) | Trả lời Q7 → Q11; duyệt `security-requirements.md` (SR-01 → SR-09), requirement 8 AC, kế hoạch test bản 1.0 | 2026-12-19 | 2026-12-26 | |
 | HITL #1 (bổ sung 1) | orchestrator (agent AI) | Trả lời Q12: sửa SR-09, AC-7 và expected của TC-009, TC-011 trước lần chạy chính thức | 2026-12-19 | 2026-12-26 | |
 | HITL #2 | orchestrator (agent AI) | Duyệt 12 TC (`status = approved`), ma trận phân quyền 22 ô, payload PL-01 → PL-05; không có kế hoạch quét chủ động (Q1) | 2026-12-19 | 2026-12-26 | |
+| HITL #3 | orchestrator (agent AI) | Duyệt BUG-01 → BUG-04 (severity, priority, trạng thái `Deferred`); ALR-001 → ALR-004 không thành bug (Q11); không thêm dòng IGNORE (`triage.md` mục "Quyết định HITL #3") | 2026-12-19 | 2026-12-26 | |
 
 Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này cho orchestrator; các quyết định trên được chủ đồ án xem lại và xác nhận sau đợt chạy bằng cách điền cột "Ngày xác nhận của chủ đồ án".
 
@@ -65,3 +66,4 @@ Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này 
 | 2026-12-19 | Thêm mục "Bước 1" Q7 → Q11, trả lời theo ủy quyền | Bước 1, HITL #1 |
 | 2026-12-19 | Thêm dòng HITL #2 vào bảng Cổng ủy quyền | Bước 2, HITL #2 |
 | 2026-12-19 | Thêm mục "Sau HITL #1" với Q12 | Lần chạy thử của bước 3 |
+| 2026-12-19 | Thêm dòng HITL #3 vào bảng Cổng ủy quyền | Bước 4, 4z, HITL #3 |

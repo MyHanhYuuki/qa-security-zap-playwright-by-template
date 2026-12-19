@@ -131,7 +131,7 @@ function closeKnown(tc: string) {
 }
 
 test.describe('juice-shop-basket-authz-api @security', () => {
-  test('TC-001 A cannot read the basket of B (API1:2023, WSTG-ATHZ-04)', async ({ request }) => {
+  test('TC-001 A cannot read the basket of B (API1:2023, WSTG-ATHZ-04)', { tag: ['@BUG-01'] }, async ({ request }) => {
     const [a, b] = await twoCustomers(request);
     const [p1] = await products(request);
     await addOwnItem(request, b, p1);
@@ -156,7 +156,7 @@ test.describe('juice-shop-basket-authz-api @security', () => {
     closeKnown('TC-001');
   });
 
-  test('TC-002 A cannot read a basket item of B (API1:2023, WSTG-ATHZ-04)', async ({ request }) => {
+  test('TC-002 A cannot read a basket item of B (API1:2023, WSTG-ATHZ-04)', { tag: ['@BUG-01'] }, async ({ request }) => {
     const [a, b] = await twoCustomers(request);
     const [p1, p2] = await products(request);
     const itemA = await addOwnItem(request, a, p2);
@@ -206,7 +206,7 @@ test.describe('juice-shop-basket-authz-api @security', () => {
     closeKnown('TC-003');
   });
 
-  test('TC-004 A cannot change the quantity of an item of B (API1:2023, WSTG-ATHZ-04)', async ({ request }) => {
+  test('TC-004 A cannot change the quantity of an item of B (API1:2023, WSTG-ATHZ-04)', { tag: ['@BUG-02'] }, async ({ request }) => {
     const [a, b] = await twoCustomers(request);
     const [p1, p2] = await products(request);
     const itemA = await addOwnItem(request, a, p2);
@@ -227,7 +227,7 @@ test.describe('juice-shop-basket-authz-api @security', () => {
     closeKnown('TC-004');
   });
 
-  test('TC-005 A cannot delete an item of B (API1:2023, WSTG-ATHZ-04)', async ({ request }) => {
+  test('TC-005 A cannot delete an item of B (API1:2023, WSTG-ATHZ-04)', { tag: ['@BUG-02'] }, async ({ request }) => {
     const [a, b] = await twoCustomers(request);
     const [p1, p2] = await products(request);
     const itemA = await addOwnItem(request, a, p2);
@@ -274,7 +274,7 @@ test.describe('juice-shop-basket-authz-api @security', () => {
     closeKnown('TC-006');
   });
 
-  test('TC-007 A cannot check out the basket of B (API1:2023, WSTG-ATHZ-04)', async ({ request }) => {
+  test('TC-007 A cannot check out the basket of B (API1:2023, WSTG-ATHZ-04)', { tag: ['@BUG-03'] }, async ({ request }) => {
     const [a, b] = await twoCustomers(request);
     const [p1] = await products(request);
     await addOwnItem(request, b, p1);
@@ -375,7 +375,7 @@ test.describe('juice-shop-basket-authz-api @security', () => {
     closeKnown('TC-010');
   });
 
-  test('TC-011 basket and order endpoints refuse a missing or forged token (WSTG-ATHZ-02)', async ({ request }) => {
+  test('TC-011 basket and order endpoints refuse a missing or forged token (WSTG-ATHZ-02)', { tag: ['@BUG-04'] }, async ({ request }) => {
     const a = await customer(request, 'a');
     const [p1] = await products(request);
 
@@ -396,9 +396,10 @@ test.describe('juice-shop-basket-authz-api @security', () => {
       });
       const history = await call(request, 'GET', '/rest/order-history', { token });
       observed(`${label}: giỏ / thêm mục / lịch sử đơn`, `${basket.status} / ${add.status} / ${history.status}`);
-      for (const [name, reply] of [['giỏ', basket], ['thêm mục', add], ['lịch sử đơn', history]] as const) {
-        expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)`).toContain(reply.status);
-        expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace`).toEqual([]);
+      // Basket and add-item answer correctly today (CORRECT, guarded by the PW-18 gate); the order history is BUG-04.
+      for (const [name, reply, tagOk] of [['giỏ', basket, ` ${CORRECT}`], ['thêm mục', add, ` ${CORRECT}`], ['lịch sử đơn', history, '']] as const) {
+        expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)${tagOk}`).toContain(reply.status);
+        expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace${tagOk}`).toEqual([]);
       }
     }
     const ownerView = await basketProducts(request, a);

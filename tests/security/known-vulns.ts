@@ -14,4 +14,11 @@
  */
 export type KnownVuln = { kind: 'bug' | 'calibration'; ref: string; reason: string };
 
-export const KNOWN_VULNS: Record<string, KnownVuln> = {};
+export const KNOWN_VULNS: Record<string, KnownVuln> = {
+  'TC-001': { kind: 'bug', ref: 'BUG-01', reason: 'API1:2023: khách hàng đọc được giỏ của người khác qua GET /rest/basket/{id}' },
+  'TC-002': { kind: 'bug', ref: 'BUG-01', reason: 'API1:2023: khách hàng đọc được mục giỏ của người khác qua GET /api/BasketItems/{id}' },
+  'TC-004': { kind: 'bug', ref: 'BUG-02', reason: 'API1:2023: khách hàng sửa được số lượng mục giỏ của người khác' },
+  'TC-005': { kind: 'bug', ref: 'BUG-02', reason: 'API1:2023: khách hàng xoá được mục giỏ của người khác' },
+  'TC-007': { kind: 'bug', ref: 'BUG-03', reason: 'API1:2023: khách hàng thanh toán được giỏ của người khác, đơn ghi vào lịch sử của người gọi' },
+  'TC-011': { kind: 'bug', ref: 'BUG-04', reason: 'SR-09: GET /rest/order-history không token trả 500 kèm stack trace' },
+};
