@@ -42,6 +42,7 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời �
 |---|---|---|---|---|---|
 | HITL #0 | orchestrator (agent AI) | Phạm vi, đích, RoE (chỉ 127.0.0.1:3000, quét thụ động, khung giờ, giới hạn request), trả lời Q1 → Q6 | 2026-12-19 | 2026-12-26 | |
 | HITL #1 | orchestrator (agent AI) | Trả lời Q7 → Q11; duyệt `security-requirements.md` (SR-01 → SR-09), requirement 8 AC, kế hoạch test bản 1.0 | 2026-12-19 | 2026-12-26 | |
+| HITL #2 | orchestrator (agent AI) | Duyệt 12 TC (`status = approved`), ma trận phân quyền 22 ô, payload PL-01 → PL-05; không có kế hoạch quét chủ động (Q1) | 2026-12-19 | 2026-12-26 | |
 
 Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này cho orchestrator; các quyết định trên được chủ đồ án xem lại và xác nhận sau đợt chạy bằng cách điền cột "Ngày xác nhận của chủ đồ án".
 
@@ -50,3 +51,4 @@ Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này 
 |---|---|---|
 | 2026-12-19 | Tạo phiếu, mục "Tiếp nhận" Q1 → Q6, trả lời theo ủy quyền | Bước `[0a]`, HITL #0 |
 | 2026-12-19 | Thêm mục "Bước 1" Q7 → Q11, trả lời theo ủy quyền | Bước 1, HITL #1 |
+| 2026-12-19 | Thêm dòng HITL #2 vào bảng Cổng ủy quyền | Bước 2, HITL #2 |

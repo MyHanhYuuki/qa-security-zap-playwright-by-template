@@ -15,7 +15,7 @@ Mọi AC có viewpoint, mọi mối đe doạ có câu SR và mã chuẩn; hai p
 - `npm run check:docs -- juice-shop-basket-authz-api`: 0 ERROR, 0 WARN.
 - Đối chiếu từng endpoint của requirement với quan sát O-01 (mã phía trình duyệt) và O-02, O-03 (thao tác hợp lệ): 9/9 có nguồn.
 - Đối chiếu mã chuẩn với trang chính thức: API1:2023 BOLA, API3:2023 BOPLA (gộp Mass Assignment), API5:2023 BFLA; WSTG-ATHZ-02, WSTG-ATHZ-04 (v4.2).
-- Đếm request khám phá từ hai script phiên E-01, E-02: 4 + 18 = 22 trên 150.
+- Đếm request khám phá từ hai script phiên E-01, E-02: 5 + 18 = 23 trên 150.
 
 ## Checklist (mục 5: mã CK, Đạt / Không đạt + bằng chứng)
 

@@ -11,7 +11,7 @@ Nhật ký dùng AI của đồ án: AI đã làm gì, sai ở đâu, người k
 |---|---|---|---|---|---|
 | 1 | 2026-12-19 | Mở đồ án từ qa-agent-kit `v0.2.0-dev+494ad2f`, topic security-web-api | Tiếp nhận, RoE, copy kit bằng `kickoff-copy.mjs`, dựng bước 0 (typecheck, lint, 23 test đơn vị, smoke, máy kiểm đích, quét thụ động thử) | Không có | Chủ đồ án ủy quyền HITL #0 → #3 cho orchestrator; xác nhận sau đợt (bảng Cổng ủy quyền) |
 | 2 | 2026-12-19 | Kiểm môi trường trước tiếp nhận | Đọc danh sách container, digest ảnh và gọi một request `GET /rest/admin/application-version` để xác nhận phiên bản | Một request tới đích trước khi có `Chốt HITL #0` (lệch C-47 về thứ tự); request chỉ đọc, đích cục bộ đã nêu trong lời yêu cầu | Ghi ở mục này; chủ đồ án xác nhận cùng HITL #0 |
-| 3 | 2026-12-19 | Phân tích, mô hình đe doạ | Khám phá E-01, E-02 (22 request trên ngân sách 150); viết 9 câu SR, 8 AC | Rủi ro: AI biết sẵn lời giải thử thách của Juice Shop, có thể làm expected không độc lập | Expected lấy từ SR đã duyệt; endpoint chỉ từ mã phía trình duyệt và thao tác hợp lệ; review CK-SEC-08 |
+| 3 | 2026-12-19 | Phân tích, mô hình đe doạ | Khám phá E-01, E-02 (23 request trên ngân sách 150); viết 9 câu SR, 8 AC | Rủi ro: AI biết sẵn lời giải thử thách của Juice Shop, có thể làm expected không độc lập | Expected lấy từ SR đã duyệt; endpoint chỉ từ mã phía trình duyệt và thao tác hợp lệ; review CK-SEC-08 |
 
 ## Chi tiết
 

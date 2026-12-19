@@ -3,7 +3,7 @@
 Mô hình đe doạ ngắn, đánh giá AC và các quan sát khi khám phá hợp lệ nhóm API giỏ hàng, đơn hàng của OWASP Juice Shop 20.5.0 chạy cục bộ.
 
 - **Test basis**: `security-requirements.md` (SR-01 → SR-09), `requirement/requirement.md` (AC-1 → AC-8)
-- **Khám phá**: 2 phiên (E-01, E-02), 22 request trên ngân sách 150; chỉ thao tác hợp lệ, không payload
+- **Khám phá**: 2 phiên (E-01, E-02), 23 request trên ngân sách 150; chỉ thao tác hợp lệ, không payload
 - **Mã quan sát**: `O-xx` (quan sát khi khám phá), `T-xx` (mối đe doạ)
 - **Kiểm hộp đen**: không đọc mã nguồn, lời giải hay bảng điểm thử thách (SEC-15)
 
@@ -44,7 +44,7 @@ Mô hình đe doạ ngắn, đánh giá AC và các quan sát khi khám phá h�
 
 | Phiên | Charter | Request | Ghi chép |
 |---|---|---|---|
-| E-01 | Đọc mã phía trình duyệt mà ứng dụng gửi cho mọi người (`/`, `main.js`) để lập danh sách endpoint và route của giỏ, đơn | 4 | O-01 |
+| E-01 | Đọc mã phía trình duyệt mà ứng dụng gửi cho mọi người (`/`, `main.js`) để lập danh sách endpoint và route của giỏ, đơn; lần đọc thứ ba để lấy dạng thân của chức năng đổi trạng thái giao hàng | 5 | O-01 |
 | E-02 | Hai khách hàng tự đăng ký làm luồng hợp lệ trên giỏ của chính mình: xem giỏ, thêm, xem, sửa, xoá mục, thanh toán, xem lịch sử đơn | 18 | O-02 → O-06 |
 
 - Debrief: đủ endpoint cho 7 mối đe doạ; không thử thao tác chéo tài khoản khi khám phá (đó là việc của test có chủ đích sau HITL #2); dữ liệu khám phá bị xoá khi dựng lại container trước lần chạy chính thức.
@@ -54,7 +54,7 @@ Mô hình đe doạ ngắn, đánh giá AC và các quan sát khi khám phá h�
 
 | Mã | Quan sát | Nguồn | Dùng ở |
 |---|---|---|---|
-| O-01 | `main.js` khai báo dịch vụ giỏ (`/rest/basket/{id}`, `/api/BasketItems`, `/rest/basket/{id}/checkout`, `/rest/basket/{id}/coupon/{code}`) và dịch vụ đơn (`/rest/order-history`, `/orders`, `/{id}/delivery-status`); route `accounting` có guard riêng ở giao diện | E-01 | danh sách endpoint, SR-08 |
+| O-01 | `main.js` khai báo dịch vụ giỏ (`/rest/basket/{id}`, `/api/BasketItems`, `/rest/basket/{id}/checkout`, `/rest/basket/{id}/coupon/{code}`) và dịch vụ đơn (`/rest/order-history`, `/orders`, `/{id}/delivery-status` với thân `{"deliveryStatus": <true/false>}`); route `accounting` có guard riêng ở giao diện | E-01 | danh sách endpoint, SR-08 |
 | O-02 | Đăng ký trả 201, `role` = `customer`, `id` tăng dần; đăng nhập trả token Bearer và `bid` (mã giỏ); hai tài khoản mới nhận giỏ 6 và 7, mục giỏ mới nhận id 9, 10: định danh là số nguyên nhỏ, tăng dần | E-02 | T-01, T-02; dữ liệu test |
 | O-03 | Thanh toán giỏ của mình trả 200 với `orderConfirmation`; lịch sử đơn của A có một đơn gồm `orderId`, `_id`, `email` đã che một phần, `delivered: false`; lịch sử của B rỗng; mã giỏ của A không đổi sau thanh toán | E-02 | AC-4, AC-5, AC-6 |
 | O-04 | Xem giỏ không token trả 401, thân là trang HTML lỗi có tiêu đề nêu tên lỗi của thư viện xác thực | E-02 | AC-7; ghi nhận lộ thông tin lỗi, ngoài phạm vi (WSTG-ERRH) |
