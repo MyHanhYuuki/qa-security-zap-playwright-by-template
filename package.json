@@ -1,0 +1,32 @@
+{
+  "name": "qa-security-zap-playwright-by-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:api": "playwright test --project=api --grep-invert @full",
+    "test:api:smoke": "playwright test --project=api --grep @smoke",
+    "test:unit": "playwright test --project=unit",
+    "test:ui": "playwright test --ui --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:run": "node scripts/run-tests.mjs",
+    "test:evidence": "node scripts/run-evidence.mjs",
+    "test:stability": "node scripts/run-stability.mjs",
+    "report": "playwright show-report",
+    "rtm": "node scripts/build-rtm.mjs",
+    "typecheck": "tsc --noEmit",
+    "repro": "playwright test --config=playwright.repro.config.ts",
+    "check:docs": "node scripts/check-docs.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

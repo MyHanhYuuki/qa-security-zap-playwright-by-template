@@ -1,0 +1,8 @@
+{
+  "targets": [
+    { "origin": "http://127.0.0.1:3000", "role": "OWASP Juice Shop 20.5.0 (web and API under test), approved at HITL #0 2026-12-19" }
+  ],
+  "loopbackAliases": true,
+  "explorationBudget": 150,
+  "allowedEmails": []
+}

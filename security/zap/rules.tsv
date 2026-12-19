@@ -1,0 +1,6 @@
+# Luật cảnh báo của ZAP cho đồ án (file -c của zap-baseline.py / zap-api-scan.py; định dạng: docs ZAP baseline scan).
+# Mỗi dòng tách bằng TAB: <mã luật>	<WARN|IGNORE|FAIL|INFO>	(<tên luật>; lý do: <vì sao>; duyệt: <người>, <ngày>)
+# Mặc định mọi luật là WARN. Dòng IGNORE hay INFO bắt buộc có "lý do:" và "duyệt:" (SEC-05); scripts/run-zap.mjs từ chối
+# chạy khi thiếu. Sinh danh sách luật đầy đủ: thêm cờ -g của ZAP ở lần chạy thử, không chép bảng từ nguồn khác.
+# Loại URL khỏi phạm vi: <mã luật>	OUTOFSCOPE	<regex>; "*" áp cho mọi luật. Cột thứ ba là biểu thức chính quy, nên
+# "lý do:" và "duyệt:" ghi ở dòng chú thích ngay trên dòng OUTOFSCOPE; run-zap.mjs từ chối khi thiếu.

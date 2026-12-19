@@ -1,0 +1,18 @@
+# Đồ án tạo từ code mẫu của kit (tooling-web-api-playwright.md mục 6). Không commit: gói, bí mật, kết quả chạy thô.
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Bí mật chỉ ở .env (C-39); .env.example chỉ có tên biến nên được commit
+.env
+.env.*
+!.env.example
+
+# Riêng máy, riêng phiên
+.claude/settings.local.json
+CLAUDE.local.md
+qa-runs/**/.qa-state.json
+qa-runs/**/run-results/raw-*.json
