@@ -54,6 +54,8 @@ Chi tiết: `docs/he-thong-duoc-test.md`.
 - Vai quản trị, kế toán dùng chức năng của mình (không có tài khoản; không dùng tài khoản có sẵn của ứng dụng).
 - Xác thực, mã giảm giá, ví, thẻ, địa chỉ, mã hoá đường truyền.
 
+Kiểm vai quản trị, kế toán và quét chủ động ngắn là hai hạng mục dự kiến cho đợt sau, kèm điều kiện và ước lượng: báo cáo hoàn tất, mục 9 "Cải tiến trong tương lai".
+
 ## Kết quả
 
 Lần chạy chính thức làm gốc ma trận truy vết: `run-20261219-162657` (2026-12-19), 11 test tự động; cộng một lần quét thụ động chính thức.
@@ -168,3 +170,4 @@ OWASP Juice Shop phát hành theo giấy phép MIT; ZAP theo giấy phép Apache
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-19 | Tạo README của đồ án |
+| 2026-12-20 | Phạm vi: trỏ tới mục "Cải tiến trong tương lai" của báo cáo hoàn tất |

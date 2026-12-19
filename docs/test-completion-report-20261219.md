@@ -103,7 +103,16 @@ Bảng phủ chuẩn (mã chuẩn × TC × kết quả), lấy từ cột `tags`
 ## 8. Khuyến nghị (Recommendation)
 
 - Sản phẩm thật: chặn phát hành tới khi sửa BUG-02, BUG-03; kiểm chủ sở hữu ở mọi endpoint nhận định danh giỏ, mục giỏ (từ phiên, không từ tham số); trả 401 cho request thiếu token ở mọi endpoint và dùng trang lỗi chung.
-- Đợt sau: thêm tài khoản vai quản trị, kế toán do chủ hệ thống cấp để kiểm ô `allowed` của vai đặc quyền; cân nhắc quét chủ động ngắn có RoE riêng.
+- Đợt sau: các hạng mục ở mục 9.
+
+## 9. Cải tiến trong tương lai (Future improvements)
+
+Các hạng mục dưới đây nằm ngoài phạm vi đợt này (mục 1) và chưa có lịch thực hiện. Mỗi hạng mục khi bắt đầu sẽ đi lại từ bước tiếp nhận `[0a]`, có phiếu HITL #0 riêng.
+
+| Hạng mục | Mục đích | Điều kiện trước khi làm | Ước lượng |
+|---|---|---|---|
+| Kiểm vai quản trị và kế toán | Phủ các ô `allowed` của vai đặc quyền trong `authz-matrix.csv`: vai đặc quyền dùng được chức năng của mình và không vượt quyền theo đối tượng (`API1:2023`, `API5:2023`) | Tài khoản vai đặc quyền do chủ hệ thống cấp; đồ án không dùng tài khoản có sẵn hay lời giải của Juice Shop (SEC-15) | Khoảng 1 giờ: thêm dòng ma trận, test case và test, một lần chạy chính thức |
+| Quét chủ động ngắn | Tìm lỗi chèn dữ liệu và các lỗi cần tấn công mà quét thụ động không thấy | RoE riêng cho phép quét chủ động, giới hạn thời gian và đích `127.0.0.1:3000`; dựng lại hệ thống được test sau khi quét | Khoảng 1 giờ: RoE, một lần quét, phân loại cảnh báo vào `alerts.csv` |
 
 ## Phụ lục cho đội AI agent
 
@@ -119,3 +128,4 @@ Bảng phủ chuẩn (mã chuẩn × TC × kết quả), lấy từ cột `tags`
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-19 | Tạo báo cáo |
+| 2026-12-20 | Thêm mục 9 "Cải tiến trong tương lai": kiểm vai quản trị, kế toán và quét chủ động ngắn; mục 8 trỏ tới mục 9 |
