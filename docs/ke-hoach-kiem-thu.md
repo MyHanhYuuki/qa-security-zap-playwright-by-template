@@ -59,7 +59,7 @@ Kế hoạch kiểm thử bảo mật phân quyền API giỏ hàng và đơn h�
 - **Kỹ thuật thiết kế**: ma trận phân quyền (vai × tài nguyên × thao tác × quan hệ sở hữu, `authz-matrix.csv`), đoán lỗi theo OWASP API Security Top 10 2023; khám phá hợp lệ trước khi viết TC, quan sát `O-xx`.
 - **Oracle (căn cứ để biết đúng / sai)**: `security-requirements.md` và câu trả lời đã duyệt trong `q-and-a.md`, **không** lấy từ hành vi hiện tại của hệ thống; ba lớp: mã trả về và rò rỉ, trạng thái đọc lại bằng chủ sở hữu, hiệu chuẩn bằng đối chứng dương (SEC-06).
 - **Bug đã biết**: test vẫn chạy mọi kiểm tra; lỗ hổng đã duyệt ở HITL #3 ghi ở `tests/security/known-vulns.ts` (loại `bug`, trỏ `BUG-xx`) và đóng bằng `gateThenFail` (PW-18), không `skip`.
-- **Tái hiện độc lập**: mỗi bug một chuỗi request `curl` trong `defects.md`, chạy tay một lần trên container sạch.
+- **Tái hiện độc lập**: mỗi bug tái hiện một lần bằng script riêng (không dùng code test) trên container sạch; `defects.md` ghi lệnh `curl` tương đương để người đọc làm lại.
 - **Tự động hóa**: Playwright Test TypeScript, fixture `request` có chặn đích (C-47); typecheck và lint 0 error trước khi chạy.
 - **Chiến lược hồi quy theo CI**: chưa có CI; lần chạy chính thức chạy tay theo `README.md`.
 - **Lịch chạy**: quét thụ động chính thức → dựng lại container → test có chủ đích (một worker) → dựng lại container.
@@ -183,3 +183,4 @@ Quy tắc giao tiếp:
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-19 | Tạo kế hoạch bản 1.0, duyệt ở HITL #1 theo ủy quyền |
+| 2026-12-19 | Mục 5: ghi đúng cách tái hiện độc lập đã dùng (script riêng, lệnh `curl` tương đương trong bug report), theo review cuối C1 |
