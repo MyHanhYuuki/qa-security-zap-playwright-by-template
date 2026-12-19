@@ -3,7 +3,7 @@
 - **Kết quả**: ❌ Failed · Bug: BUG-04
 - **Nhóm**: juice-shop-basket-authz-api @security
 - **Tags**: @security @BUG-04
-- **Thời điểm**: 2026-12-19T16:25:05.520Z
+- **Thời điểm**: 2026-12-19T16:27:17.156Z
 - **Video**: (chỉ quay video cho test có bug hoặc kết quả bất thường)
 
 | Bước | Thao tác | Cần xem | Ảnh |

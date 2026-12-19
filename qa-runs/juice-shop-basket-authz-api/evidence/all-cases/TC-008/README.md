@@ -3,7 +3,7 @@
 - **Kết quả**: ✅ Passed
 - **Nhóm**: juice-shop-basket-authz-api @security
 - **Tags**: @security
-- **Thời điểm**: 2026-12-19T16:25:00.524Z
+- **Thời điểm**: 2026-12-19T16:27:12.232Z
 - **Video**: (chỉ quay video cho test có bug hoặc kết quả bất thường)
 
 | Bước | Thao tác | Cần xem | Ảnh |

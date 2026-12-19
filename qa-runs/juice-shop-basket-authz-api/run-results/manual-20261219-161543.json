@@ -1,0 +1,18 @@
+{
+  "run_id": "manual-20261219-161543",
+  "triggered_by": "executor-zap",
+  "scope": "manual",
+  "note": "TC-012 (semi-auto): passive ZAP baseline scan zap-baseline-20261219T161543Z, alerts verified in alerts.csv",
+  "tests": [
+    {
+      "tc_id": "TC-012",
+      "title": "TC-012 Quét thụ động ZAP baseline toàn ứng dụng, xác minh cảnh báo Medium trở lên",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "evidence": "run-results/zap-baseline-20261219T161543Z/run.json; alerts.csv",
+      "observed": "exit 0; 8 alerts (Medium 2, Low 3, Informational 3); no High; ALR-001, ALR-002 (Medium) verified, status spec-gap (Q11)",
+      "needs_human_confirm": false
+    }
+  ]
+}

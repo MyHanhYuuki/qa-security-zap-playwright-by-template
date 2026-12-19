@@ -30,13 +30,13 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 - `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:smoke`, `npm run check:docs -- <feature>`
 - Kiểm đích cho công cụ ngoài Playwright: `node scripts/check-target.mjs <url>`
 - Quét thụ động: `node scripts/run-zap.mjs --mode=baseline --feature=<feature>` (thêm `--draft` khi chạy thử); trên máy có nhiều Docker context đặt `DOCKER_CONTEXT=default`.
-- Lần chạy chính thức: `npm run test:run -- <feature> --official` (project `api` chạy một worker); RTM: `npm run rtm -- <feature>`
+- Lần chạy chính thức: `npm run test:run -- <feature> --official --include-full` (project `api` chạy một worker; thiếu `--include-full` thì RTM không nhận làm lần chạy gốc); RTM: `npm run rtm -- <feature>`
 - Dựng lại hệ thống được test sau test ghi dữ liệu: lệnh ở `docs/he-thong-duoc-test.md` mục "Dựng lại".
 
 ## Bắt đầu chức năng mới
 - Yêu cầu test mới: chạy tiếp nhận `[0a]` trước; không gửi request tới hệ thống khi `intake.md` chưa có `Chốt HITL #0` hoặc RoE hết hạn (`docs/qa-kit/pipeline-principles-core.md` mục 3.2, SEC-01).
 - Đặt tên `<feature>` theo `pipeline-security-web-api.md` mục 7.
-- Số `BUG-xx` trống tiếp theo: BUG-04.
+- Số `BUG-xx` trống tiếp theo: BUG-05.
 - Tài khoản test tự đăng ký qua API mỗi lần chạy; không dùng tài khoản có sẵn của Juice Shop; không đọc mã nguồn hay lời giải (SEC-15).
 
 ## Xử lý phát hiện review, báo tiến độ, tài liệu

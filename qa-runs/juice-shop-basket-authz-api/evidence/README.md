@@ -2,7 +2,7 @@
 
 Mục lục bằng chứng test của `juice-shop-basket-authz-api` theo bug và theo test case; chi tiết nằm trong README của từng thư mục.
 
-- **Tạo bởi**: `npm run test:run` · 2026-12-19T16:25:05.833Z
+- **Tạo bởi**: `npm run test:run` · 2026-12-19T16:27:17.449Z
 - **Số liệu**: 11 test case · 4 thư mục bug
 - **Nội dung**: request / response từng bước và dòng "Cần xem"; token, mật khẩu che bằng `***`
 

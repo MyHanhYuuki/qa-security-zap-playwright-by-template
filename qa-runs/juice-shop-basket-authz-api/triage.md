@@ -113,13 +113,19 @@ Bảng dưới là đề xuất của QA trước cổng duyệt; quyết địn
 
 ## Lần chạy chính thức sau HITL #3
 
-| Lần chạy | Code | Kết quả |
-|---|---|---|
-| run-20261219-161822 | `0a57785` | 5 Passed, 6 Failed (bug mới) |
-| Lần chạy sau đánh dấu bug | xem mục "Lịch sử thay đổi" | ghi ở dòng dưới khi có |
+| Lần chạy | Code | Phạm vi | Kết quả |
+|---|---|---|---|
+| run-20261219-161822 | `0a57785` | 11 test | 5 Passed, 6 Failed (bug mới, nhãn `real-bug` ở `run-results/labels.json`) |
+| run-20261219-162445 | `52ca13e` | 11 test, không cờ `--include-full` | 5 Passed, 6 Failed (bug đã biết); không làm gốc RTM được vì phạm vi ghi "không @full" |
+| run-20261219-162657 | `52ca13e` | 11 test, `--include-full` | 5 Passed, 6 Failed (bug đã biết BUG-01 → BUG-04); lần chạy gốc của RTM |
+
+- Hai lần chạy sau cùng một code cho cùng kết quả từng TC; mọi test của bug fail đúng assertion của câu SR, không assertion `(dự kiến đúng)` nào fail.
+- Container được dựng lại trước mỗi lần chạy và sau lần chạy cuối; digest khớp RoE ở mọi lần.
+- TC-012 (`semi-auto`): kết quả ghi ở `run-results/manual-20261219-161543.json`, Passed theo expected (không High, mọi cảnh báo Medium trở lên có kết luận).
 
 ## Lịch sử thay đổi
 
 | Ngày | Thay đổi | Lý do |
 |---|---|---|
 | 2026-12-19 | Tạo triage của lần chạy chính thức và lần quét thụ động; quyết định HITL #3 | Bước 4, 4z |
+| 2026-12-19 | Thêm hai lần chạy chính thức sau khi đánh dấu bug, nhãn và kết quả làm tay của TC-012 | Bước 6, 7 |

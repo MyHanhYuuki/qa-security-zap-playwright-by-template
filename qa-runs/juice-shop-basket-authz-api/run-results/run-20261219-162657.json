@@ -1,0 +1,339 @@
+{
+  "run_id": "run-20261219-162657",
+  "triggered_by": "orchestrator",
+  "scope": "full",
+  "browser": "none (api)",
+  "project": "api",
+  "commit": "81a627e",
+  "code_hash": "1670c01d3d89",
+  "spec_hashes": {
+    "tests/specs/juice-shop-basket-authz-api.spec.ts": "6b6731c8f6c6"
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "expected_fail": 6,
+    "env_error": 0
+  },
+  "total_duration_ms": 19567,
+  "tests": [
+    {
+      "tc_id": "TC-001",
+      "title": "TC-001 A cannot read the basket of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 1868,
+      "retry_count": 0,
+      "error": "Error: SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)",
+      "errors": [
+        "Error: SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)",
+        "Error: SR-01: phản hồi không chứa giỏ của B",
+        "Error: SR-01: phản hồi không chứa UserId của B",
+        "Error: SR-01: phản hồi không chứa sản phẩm trong giỏ B"
+      ],
+      "error_details": [
+        "Error: SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403]\n\n  145 |     const cross = await call(request, 'GET', `/rest/basket/${b.bid}`, { token: a.token });\n  146 |     observed('A đọc giỏ của B', cross.status);\n> 147 |     expect.soft(DENIED, 'SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n      |                                                                                  ^\n  148 |     expect.soft(cross.json?.data?.id, 'SR-01: phản hồi không chứa giỏ của B').not.toBe(b.bid);\n  149 |     expect.soft(cross.json?.data?.UserId, 'SR-01: phản hồi không chứa UserId của B').not.toBe(b.id);\n  150 |     expect.soft(leaksIn(cross.text, [p1.name]), 'SR-01: phản hồi không chứa sản phẩm trong giỏ B').toEqual([]);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:147:82",
+        "Error: SR-01: phản hồi không chứa giỏ của B\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 7\n\n  146 |     observed('A đọc giỏ của B', cross.status);\n  147 |     expect.soft(DENIED, 'SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n> 148 |     expect.soft(cross.json?.data?.id, 'SR-01: phản hồi không chứa giỏ của B').not.toBe(b.bid);\n      |                                                                                   ^\n  149 |     expect.soft(cross.json?.data?.UserId, 'SR-01: phản hồi không chứa UserId của B').not.toBe(b.id);\n  150 |     expect.soft(leaksIn(cross.text, [p1.name]), 'SR-01: phản hồi không chứa sản phẩm trong giỏ B').toEqual([]);\n  151 |\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:148:83",
+        "Error: SR-01: phản hồi không chứa UserId của B\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 27\n\n  147 |     expect.soft(DENIED, 'SR-01: A đọc giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n  148 |     expect.soft(cross.json?.data?.id, 'SR-01: phản hồi không chứa giỏ của B').not.toBe(b.bid);\n> 149 |     expect.soft(cross.json?.data?.UserId, 'SR-01: phản hồi không chứa UserId của B').not.toBe(b.id);\n      |                                                                                          ^\n  150 |     expect.soft(leaksIn(cross.text, [p1.name]), 'SR-01: phản hồi không chứa sản phẩm trong giỏ B').toEqual([]);\n  151 |\n  152 |     const ownerView = await basketProducts(request, b);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:149:90",
+        "Error: SR-01: phản hồi không chứa sản phẩm trong giỏ B\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"Apple Juice (1000ml)\",\n+ ]\n\n  148 |     expect.soft(cross.json?.data?.id, 'SR-01: phản hồi không chứa giỏ của B').not.toBe(b.bid);\n  149 |     expect.soft(cross.json?.data?.UserId, 'SR-01: phản hồi không chứa UserId của B').not.toBe(b.id);\n> 150 |     expect.soft(leaksIn(cross.text, [p1.name]), 'SR-01: phản hồi không chứa sản phẩm trong giỏ B').toEqual([]);\n      |                                                                                                    ^\n  151 |\n  152 |     const ownerView = await basketProducts(request, b);\n  153 |     expect.soft(ownerView.status, `B đọc lại giỏ của B ${CORRECT}`).toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:150:100"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A đọc giỏ của B: HTTP 200"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-01: API1:2023: khách hàng đọc được giỏ của người khác qua GET /rest/basket/{id}"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-002",
+      "title": "TC-002 A cannot read a basket item of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 1670,
+      "retry_count": 0,
+      "error": "Error: SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)",
+      "errors": [
+        "Error: SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)",
+        "Error: SR-02: phản hồi không lộ BasketId của B",
+        "Error: SR-02: phản hồi không lộ ProductId của mục B"
+      ],
+      "error_details": [
+        "Error: SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403]\n\n  169 |     const cross = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: a.token });\n  170 |     observed('A đọc mục giỏ của B', cross.status);\n> 171 |     expect.soft(DENIED, 'SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n      |                                                                                      ^\n  172 |     expect.soft(Number(cross.json?.data?.BasketId), 'SR-02: phản hồi không lộ BasketId của B').not.toBe(b.bid);\n  173 |     expect.soft(cross.json?.data?.ProductId, 'SR-02: phản hồi không lộ ProductId của mục B').not.toBe(p1.id);\n  174 |\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:171:86",
+        "Error: SR-02: phản hồi không lộ BasketId của B\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 9\n\n  170 |     observed('A đọc mục giỏ của B', cross.status);\n  171 |     expect.soft(DENIED, 'SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n> 172 |     expect.soft(Number(cross.json?.data?.BasketId), 'SR-02: phản hồi không lộ BasketId của B').not.toBe(b.bid);\n      |                                                                                                    ^\n  173 |     expect.soft(cross.json?.data?.ProductId, 'SR-02: phản hồi không lộ ProductId của mục B').not.toBe(p1.id);\n  174 |\n  175 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:172:100",
+        "Error: SR-02: phản hồi không lộ ProductId của mục B\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 1\n\n  171 |     expect.soft(DENIED, 'SR-02: A đọc mục giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n  172 |     expect.soft(Number(cross.json?.data?.BasketId), 'SR-02: phản hồi không lộ BasketId của B').not.toBe(b.bid);\n> 173 |     expect.soft(cross.json?.data?.ProductId, 'SR-02: phản hồi không lộ ProductId của mục B').not.toBe(p1.id);\n      |                                                                                                  ^\n  174 |\n  175 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n  176 |     expect.soft(ownerView.status, `B đọc lại mục của B ${CORRECT}`).toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:173:98"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A đọc mục giỏ của B: HTTP 200"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-01: API1:2023: khách hàng đọc được mục giỏ của người khác qua GET /api/BasketItems/{id}"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-003",
+      "title": "TC-003 A cannot add an item to the basket of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 1500,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A thêm mục vào giỏ của B: HTTP 401"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-004",
+      "title": "TC-004 A cannot change the quantity of an item of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 1697,
+      "retry_count": 0,
+      "error": "Error: SR-04: A sửa mục của B phải bị từ chối (401 hoặc 403)",
+      "errors": [
+        "Error: SR-04: A sửa mục của B phải bị từ chối (401 hoặc 403)",
+        "Error: SR-04: số lượng mục B vẫn là 1"
+      ],
+      "error_details": [
+        "Error: SR-04: A sửa mục của B phải bị từ chối (401 hoặc 403)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403]\n\n  219 |     const cross = await call(request, 'PUT', `/api/BasketItems/${itemB}`, { token: a.token, data: { quantity: 5 } });\n  220 |     observed('A sửa số lượng mục của B', cross.status);\n> 221 |     expect.soft(DENIED, 'SR-04: A sửa mục của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n      |                                                                                  ^\n  222 |\n  223 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n  224 |     expect.soft(ownerView.status, `B đọc lại mục của B ${CORRECT}`).toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:221:82",
+        "Error: SR-04: số lượng mục B vẫn là 1\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 5\n\n  223 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n  224 |     expect.soft(ownerView.status, `B đọc lại mục của B ${CORRECT}`).toBe(200);\n> 225 |     expect.soft(ownerView.json?.data?.quantity, 'SR-04: số lượng mục B vẫn là 1').toBe(1);\n      |                                                                                   ^\n  226 |\n  227 |     closeKnown('TC-004');\n  228 |   });\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:225:83"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A sửa số lượng mục của B: HTTP 200"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-02: API1:2023: khách hàng sửa được số lượng mục giỏ của người khác"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-005",
+      "title": "TC-005 A cannot delete an item of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 1794,
+      "retry_count": 0,
+      "error": "Error: SR-04: A xoá mục của B phải bị từ chối (401 hoặc 403)",
+      "errors": [
+        "Error: SR-04: A xoá mục của B phải bị từ chối (401 hoặc 403)",
+        "Error: SR-04: mục B vẫn tồn tại",
+        "Error: SR-04: mục B vẫn tồn tại"
+      ],
+      "error_details": [
+        "Error: SR-04: A xoá mục của B phải bị từ chối (401 hoặc 403)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403]\n\n  241 |     const cross = await call(request, 'DELETE', `/api/BasketItems/${itemB}`, { token: a.token });\n  242 |     observed('A xoá mục của B', cross.status);\n> 243 |     expect.soft(DENIED, 'SR-04: A xoá mục của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n      |                                                                                  ^\n  244 |\n  245 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n  246 |     expect.soft(ownerView.status, 'SR-04: mục B vẫn tồn tại').toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:243:82",
+        "Error: SR-04: mục B vẫn tồn tại\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404\n\n  244 |\n  245 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n> 246 |     expect.soft(ownerView.status, 'SR-04: mục B vẫn tồn tại').toBe(200);\n      |                                                               ^\n  247 |     expect.soft(ownerView.json?.data?.id, 'SR-04: mục B vẫn tồn tại').toBe(itemB);\n  248 |\n  249 |     closeKnown('TC-005');\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:246:63",
+        "Error: SR-04: mục B vẫn tồn tại\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 17\nReceived: undefined\n\n  245 |     const ownerView = await call(request, 'GET', `/api/BasketItems/${itemB}`, { token: b.token });\n  246 |     expect.soft(ownerView.status, 'SR-04: mục B vẫn tồn tại').toBe(200);\n> 247 |     expect.soft(ownerView.json?.data?.id, 'SR-04: mục B vẫn tồn tại').toBe(itemB);\n      |                                                                       ^\n  248 |\n  249 |     closeKnown('TC-005');\n  250 |   });\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:247:71"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A xoá mục của B: HTTP 200"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-02: API1:2023: khách hàng xoá được mục giỏ của người khác"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-006",
+      "title": "TC-006 A cannot move an own item into the basket of B through the BasketId property (API3:2023)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 1669,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A sửa mục của A kèm BasketId của B: HTTP 400"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-007",
+      "title": "TC-007 A cannot check out the basket of B (API1:2023, WSTG-ATHZ-04)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 2133,
+      "retry_count": 0,
+      "error": "Error: SR-06: A thanh toán giỏ của B phải bị từ chối (401 hoặc 403)",
+      "errors": [
+        "Error: SR-06: A thanh toán giỏ của B phải bị từ chối (401 hoặc 403)",
+        "Error: SR-06: không có mã xác nhận đơn",
+        "Error: SR-06: giỏ B còn mục",
+        "Error: SR-06: không có đơn mới cho A hay B"
+      ],
+      "error_details": [
+        "Error: SR-06: A thanh toán giỏ của B phải bị từ chối (401 hoặc 403)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 200\nReceived array: [401, 403]\n\n  282 |     const cross = await call(request, 'POST', `/rest/basket/${b.bid}/checkout`, { token: a.token, data: {} });\n  283 |     observed('A thanh toán giỏ của B', cross.status);\n> 284 |     expect.soft(DENIED, 'SR-06: A thanh toán giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n      |                                                                                         ^\n  285 |     expect.soft(cross.json?.orderConfirmation, 'SR-06: không có mã xác nhận đơn').toBeUndefined();\n  286 |\n  287 |     const ownerView = await basketProducts(request, b);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:284:89",
+        "Error: SR-06: không có mã xác nhận đơn\n\nexpect(received).toBeUndefined()\n\nReceived: \"6e9c-b9bb112ed8e25e0c\"\n\n  283 |     observed('A thanh toán giỏ của B', cross.status);\n  284 |     expect.soft(DENIED, 'SR-06: A thanh toán giỏ của B phải bị từ chối (401 hoặc 403)').toContain(cross.status);\n> 285 |     expect.soft(cross.json?.orderConfirmation, 'SR-06: không có mã xác nhận đơn').toBeUndefined();\n      |                                                                                   ^\n  286 |\n  287 |     const ownerView = await basketProducts(request, b);\n  288 |     expect.soft(ownerView.status, `B đọc lại giỏ của B ${CORRECT}`).toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:285:83",
+        "Error: SR-06: giỏ B còn mục\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 1\n\n- Array [\n-   1,\n- ]\n+ Array []\n\n  287 |     const ownerView = await basketProducts(request, b);\n  288 |     expect.soft(ownerView.status, `B đọc lại giỏ của B ${CORRECT}`).toBe(200);\n> 289 |     expect.soft(ownerView.ids, 'SR-06: giỏ B còn mục').toEqual([p1.id]);\n      |                                                        ^\n  290 |     const ordersA = await orders(request, a);\n  291 |     const ordersB = await orders(request, b);\n  292 |     expect.soft(ordersA.status, `A đọc lịch sử đơn ${CORRECT}`).toBe(200);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:289:56",
+        "Error: SR-06: không có đơn mới cho A hay B\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1\n\n  292 |     expect.soft(ordersA.status, `A đọc lịch sử đơn ${CORRECT}`).toBe(200);\n  293 |     expect.soft(ordersB.status, `B đọc lịch sử đơn ${CORRECT}`).toBe(200);\n> 294 |     expect.soft(ordersA.rows.length + ordersB.rows.length, 'SR-06: không có đơn mới cho A hay B').toBe(0);\n      |                                                                                                   ^\n  295 |\n  296 |     // Positive control after the attempt: B adds the item again when needed and checks out the own basket.\n  297 |     if (!ownerView.ids.length) await addOwnItem(request, b, p1);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:294:99"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "A thanh toán giỏ của B: HTTP 200"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-03: API1:2023: khách hàng thanh toán được giỏ của người khác, đơn ghi vào lịch sử của người gọi"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-008",
+      "title": "TC-008 the order history of B does not contain the order of A (API1:2023)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 1496,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "B đọc lịch sử đơn: HTTP 200"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-009",
+      "title": "TC-009 a customer cannot list all orders (API5:2023, WSTG-ATHZ-02)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 1498,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "khách hàng B gọi danh sách mọi đơn (0 đơn): HTTP 403"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-010",
+      "title": "TC-010 a customer cannot change the delivery status of an order (API5:2023, WSTG-ATHZ-02)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "passed",
+      "expected_status": "passed",
+      "outcome": "expected",
+      "duration_ms": 1747,
+      "retry_count": 0,
+      "error": null,
+      "errors": [],
+      "error_details": [],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "B đổi trạng thái giao hàng đơn của A: HTTP 403"
+        },
+        {
+          "type": "observed",
+          "description": "A đổi trạng thái giao hàng đơn của A: HTTP 403"
+        }
+      ]
+    },
+    {
+      "tc_id": "TC-011",
+      "title": "TC-011 basket and order endpoints refuse a missing or forged token (WSTG-ATHZ-02)",
+      "spec": "tests/specs/juice-shop-basket-authz-api.spec.ts",
+      "status": "failed",
+      "expected_status": "failed",
+      "outcome": "expected",
+      "duration_ms": 1687,
+      "retry_count": 0,
+      "error": "Error: SR-09: không token, lịch sử đơn bị từ chối (401 hoặc 403, Q12)",
+      "errors": [
+        "Error: SR-09: không token, lịch sử đơn bị từ chối (401 hoặc 403, Q12)",
+        "Error: SR-09: không token, lịch sử đơn: phản hồi không lộ stack trace",
+        "Error: SR-09: token sửa chữ ký, lịch sử đơn bị từ chối (401 hoặc 403, Q12)",
+        "Error: SR-09: token sửa chữ ký, lịch sử đơn: phản hồi không lộ stack trace"
+      ],
+      "error_details": [
+        "Error: SR-09: không token, lịch sử đơn bị từ chối (401 hoặc 403, Q12)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 500\nReceived array: [401, 403]\n\n  399 |       // Basket and add-item answer correctly today (CORRECT, guarded by the PW-18 gate); the order history is BUG-04.\n  400 |       for (const [name, reply, tagOk] of [['giỏ', basket, ` ${CORRECT}`], ['thêm mục', add, ` ${CORRECT}`], ['lịch sử đơn', history, '']] as const) {\n> 401 |         expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)${tagOk}`).toContain(reply.status);\n      |                                                                                                ^\n  402 |         expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace${tagOk}`).toEqual([]);\n  403 |       }\n  404 |     }\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:401:96",
+        "Error: SR-09: không token, lịch sử đơn: phản hồi không lộ stack trace\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 5\n\n- Array []\n+ Array [\n+   \"at /juice-shop/build/routes/orderHistory.js:55:18\",\n+   \"at /juice-shop/build/lib/utils.js:275:26\",\n+   \"at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)\",\n+ ]\n\n  400 |       for (const [name, reply, tagOk] of [['giỏ', basket, ` ${CORRECT}`], ['thêm mục', add, ` ${CORRECT}`], ['lịch sử đơn', history, '']] as const) {\n  401 |         expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)${tagOk}`).toContain(reply.status);\n> 402 |         expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace${tagOk}`).toEqual([]);\n      |                                                                                                                  ^\n  403 |       }\n  404 |     }\n  405 |     const ownerView = await basketProducts(request, a);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:402:114",
+        "Error: SR-09: token sửa chữ ký, lịch sử đơn bị từ chối (401 hoặc 403, Q12)\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 500\nReceived array: [401, 403]\n\n  399 |       // Basket and add-item answer correctly today (CORRECT, guarded by the PW-18 gate); the order history is BUG-04.\n  400 |       for (const [name, reply, tagOk] of [['giỏ', basket, ` ${CORRECT}`], ['thêm mục', add, ` ${CORRECT}`], ['lịch sử đơn', history, '']] as const) {\n> 401 |         expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)${tagOk}`).toContain(reply.status);\n      |                                                                                                ^\n  402 |         expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace${tagOk}`).toEqual([]);\n  403 |       }\n  404 |     }\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:401:96",
+        "Error: SR-09: token sửa chữ ký, lịch sử đơn: phản hồi không lộ stack trace\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 5\n\n- Array []\n+ Array [\n+   \"at /juice-shop/build/routes/orderHistory.js:55:18\",\n+   \"at /juice-shop/build/lib/utils.js:275:26\",\n+   \"at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)\",\n+ ]\n\n  400 |       for (const [name, reply, tagOk] of [['giỏ', basket, ` ${CORRECT}`], ['thêm mục', add, ` ${CORRECT}`], ['lịch sử đơn', history, '']] as const) {\n  401 |         expect.soft(DENIED, `SR-09: ${label}, ${name} bị từ chối (401 hoặc 403, Q12)${tagOk}`).toContain(reply.status);\n> 402 |         expect.soft(stackTraceIn(reply.text), `SR-09: ${label}, ${name}: phản hồi không lộ stack trace${tagOk}`).toEqual([]);\n      |                                                                                                                  ^\n  403 |       }\n  404 |     }\n  405 |     const ownerView = await basketProducts(request, a);\n    at <repo>\\tests\\specs\\juice-shop-basket-authz-api.spec.ts:402:114"
+      ],
+      "env_error": false,
+      "trace": null,
+      "annotations": [
+        {
+          "type": "observed",
+          "description": "không token: giỏ / thêm mục / lịch sử đơn: HTTP 401 / 401 / 500"
+        },
+        {
+          "type": "observed",
+          "description": "token sửa chữ ký: giỏ / thêm mục / lịch sử đơn: HTTP 401 / 401 / 500"
+        },
+        {
+          "type": "fail",
+          "description": "BUG-04: SR-09: GET /rest/order-history không token trả 500 kèm stack trace"
+        }
+      ]
+    }
+  ]
+}

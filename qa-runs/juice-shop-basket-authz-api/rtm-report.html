@@ -1,0 +1,57 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTM juice-shop-basket-authz-api</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#ddd;--ok:#1a7f37;--okbg:#dafbe1;--ng:#cf222e;--ngbg:#ffebe9;--na:#9a6700;--nabg:#fff8c5}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#8b949e;--line:#30363d;--okbg:#12261e;--ngbg:#3c1618;--nabg:#3a2e00;--ok:#3fb950;--ng:#f85149;--na:#d29922}}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;margin:0 auto;padding:16px;max-width:1200px}
+h1{font-size:22px}h2{font-size:17px;margin-top:28px}.mute{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px}.card b{display:block;font-size:22px}
+.warn{border:2px solid var(--na);background:var(--nabg);border-radius:8px;padding:8px 12px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.ok{background:var(--okbg);color:var(--ok);font-weight:600}.ng{background:var(--ngbg);color:var(--ng);font-weight:600}.na{background:var(--nabg);color:var(--na);font-weight:600}
+td:first-child,.nw{white-space:nowrap}
+a{color:inherit}</style></head><body>
+<h1>RTM: juice-shop-basket-authz-api</h1>
+<p class="mute">Ma trận truy vết AC → viewpoint → test case → kết quả → bug · lần chạy gốc run-20261219-162657.json + 1 lần chạy tay · tạo bởi <code>npm run rtm</code></p>
+
+
+<div class="cards">
+<div class="card">AC có test case<b>8/8</b></div>
+<div class="card">AC đạt<b>4/8</b></div>
+<div class="card">Test case Passed<b>6/12</b></div>
+<div class="card">Test case Failed<b>6</b></div>
+<div class="card">Skipped · Flaky · Not run<b>0 · 0 · 0</b></div>
+<div class="card">Bug đang mở (chờ xác nhận)<b>4 (0)</b></div></div>
+<p class="mute">Kết quả so với expected của test case. Test bug đã biết dùng <code>test.fail()</code>: Playwright ghi "passed", RTM ghi Failed. Link tới file <code>.md</code> nên xem trên GitHub (trình duyệt chỉ hiện text thô).</p>
+<h2>Theo AC</h2><div class="wrap"><table><tr><th>AC</th><th>Yêu cầu</th><th>Viewpoint</th><th>TC</th><th>Passed</th><th>Failed</th><th>Khác</th><th>Bug</th><th>Trạng thái</th></tr>
+<tr><td>AC-1</td><td>Người dùng đã đăng nhập chỉ đọc được giỏ và mục giỏ của chính mình; đọc giỏ hay mục giỏ của người khác bị từ chối (401 hoặc 403) và phản hồi không chứa dữ liệu của giỏ đó (SR-01, SR-02).</td><td>2</td><td>2</td><td>0</td><td>2</td><td>0</td><td class="nw"><a href="defects.md#bug-01-giỏ-hàng-khách-hàng-đọc-được-giỏ-và-mục-giỏ-của-khách-hàng-khác">BUG-01</a></td><td class="ng">❌ Chưa đạt (có bug)</td></tr>
+<tr><td>AC-2</td><td>Thêm, sửa số lượng, xoá mục chỉ được làm trên giỏ của chính mình; thao tác lên giỏ hay mục giỏ của người khác bị từ chối và giỏ của người kia không đổi khi chủ giỏ đọc lại (SR-03, SR-04).</td><td>3</td><td>3</td><td>1</td><td>2</td><td>0</td><td class="nw"><a href="defects.md#bug-02-giỏ-hàng-khách-hàng-sửa-số-lượng-và-xoá-được-mục-giỏ-của-khách-hàng-khác">BUG-02</a></td><td class="ng">❌ Chưa đạt (có bug)</td></tr>
+<tr><td>AC-3</td><td>Khi sửa mục giỏ của mình, người dùng không đổi được thuộc tính giỏ chứa mục (`BasketId`); mục vẫn ở giỏ của người dùng và giỏ của người khác không đổi (SR-05).</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="nw">–</td><td class="ok">✅ Đạt</td></tr>
+<tr><td>AC-4</td><td>Chỉ chủ giỏ thanh toán được giỏ của mình; thanh toán giỏ của người khác bị từ chối, giỏ của người kia không đổi và không có đơn mới cho người kia (SR-06).</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="nw"><a href="defects.md#bug-03-thanh-toán-khách-hàng-thanh-toán-được-giỏ-của-khách-hàng-khác-đơn-ghi-cho-người-gọi">BUG-03</a></td><td class="ng">❌ Chưa đạt (có bug)</td></tr>
+<tr><td>AC-5</td><td>Lịch sử đơn của một người dùng chỉ chứa đơn của chính người đó (SR-07).</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="nw">–</td><td class="ok">✅ Đạt</td></tr>
+<tr><td>AC-6</td><td>Tài khoản khách hàng không gọi được chức năng quản lý đơn: xem mọi đơn và đổi trạng thái giao hàng bị từ chối (403) và trạng thái đơn không đổi (SR-08).</td><td>2</td><td>2</td><td>2</td><td>0</td><td>0</td><td class="nw">–</td><td class="ok">✅ Đạt</td></tr>
+<tr><td>AC-7</td><td>Request tới endpoint giỏ hàng, đơn hàng không có token hoặc có token bị sửa chữ ký bị từ chối (401 hoặc 403), không trả lỗi 5xx và không lộ stack trace (SR-09, Q12).</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="nw"><a href="defects.md#bug-04-lịch-sử-đơn-gọi-không-token-trả-500-kèm-stack-trace-của-server">BUG-04</a></td><td class="ng">❌ Chưa đạt (có bug)</td></tr>
+<tr><td>AC-8</td><td>Lần quét thụ động (ZAP baseline) của ứng dụng không có cảnh báo mức High; mọi cảnh báo mức Medium trở lên có kết luận đã xác minh (dương tính thật, dương tính giả hay câu hỏi mới) trước HITL #3 (SEC-05, `../alerts.csv`).</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="nw">–</td><td class="ok">✅ Đạt</td></tr>
+</table></div>
+
+<h2>Chi tiết</h2><div class="wrap"><table><tr><th>AC</th><th>Viewpoint</th><th>Test case</th><th>Kỹ thuật</th><th>Tự động</th><th>Kết quả</th><th>Lần chạy</th><th>Bug</th></tr>
+<tr><td>AC-1</td><td>TVP-001</td><td><a href="evidence/all-cases/TC-001/README.md">TC-001</a> A không đọc được giỏ của B qua GET /rest/basket/{id}</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-01-giỏ-hàng-khách-hàng-đọc-được-giỏ-và-mục-giỏ-của-khách-hàng-khác">BUG-01</a></td></tr>
+<tr><td>AC-1</td><td>TVP-002</td><td><a href="evidence/all-cases/TC-002/README.md">TC-002</a> A không đọc được mục giỏ của B qua GET /api/BasketItems/{id}</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-01-giỏ-hàng-khách-hàng-đọc-được-giỏ-và-mục-giỏ-của-khách-hàng-khác">BUG-01</a></td></tr>
+<tr><td>AC-2</td><td>TVP-003</td><td><a href="evidence/all-cases/TC-003/README.md">TC-003</a> A không thêm được mục vào giỏ của B qua POST /api/BasketItems</td><td>Error Guessing</td><td>automatable</td><td class="ok">Passed</td><td class="nw">run-20261219-162657</td><td class="nw">–</td></tr>
+<tr><td>AC-2</td><td>TVP-004</td><td><a href="evidence/all-cases/TC-004/README.md">TC-004</a> A không sửa được số lượng mục giỏ của B qua PUT /api/BasketItems/{id}</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-02-giỏ-hàng-khách-hàng-sửa-số-lượng-và-xoá-được-mục-giỏ-của-khách-hàng-khác">BUG-02</a></td></tr>
+<tr><td>AC-2</td><td>TVP-005</td><td><a href="evidence/all-cases/TC-005/README.md">TC-005</a> A không xoá được mục giỏ của B qua DELETE /api/BasketItems/{id}</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-02-giỏ-hàng-khách-hàng-sửa-số-lượng-và-xoá-được-mục-giỏ-của-khách-hàng-khác">BUG-02</a></td></tr>
+<tr><td>AC-3</td><td>TVP-006</td><td><a href="evidence/all-cases/TC-006/README.md">TC-006</a> A không chuyển được mục của mình sang giỏ B bằng thuộc tính BasketId khi sửa mục</td><td>Error Guessing</td><td>automatable</td><td class="ok">Passed</td><td class="nw">run-20261219-162657</td><td class="nw">–</td></tr>
+<tr><td>AC-4</td><td>TVP-007</td><td><a href="evidence/all-cases/TC-007/README.md">TC-007</a> A không thanh toán được giỏ của B qua POST /rest/basket/{id}/checkout</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-03-thanh-toán-khách-hàng-thanh-toán-được-giỏ-của-khách-hàng-khác-đơn-ghi-cho-người-gọi">BUG-03</a></td></tr>
+<tr><td>AC-5</td><td>TVP-008</td><td><a href="evidence/all-cases/TC-008/README.md">TC-008</a> Lịch sử đơn của B không chứa đơn của A</td><td>Error Guessing</td><td>automatable</td><td class="ok">Passed</td><td class="nw">run-20261219-162657</td><td class="nw">–</td></tr>
+<tr><td>AC-6</td><td>TVP-009</td><td><a href="evidence/all-cases/TC-009/README.md">TC-009</a> Khách hàng không gọi được chức năng xem mọi đơn GET /rest/order-history/orders</td><td>Error Guessing</td><td>automatable</td><td class="ok">Passed</td><td class="nw">run-20261219-162657</td><td class="nw">–</td></tr>
+<tr><td>AC-6</td><td>TVP-010</td><td><a href="evidence/all-cases/TC-010/README.md">TC-010</a> Khách hàng không đổi được trạng thái giao hàng qua PUT /rest/order-history/{id}/delivery-status</td><td>Error Guessing</td><td>automatable</td><td class="ok">Passed</td><td class="nw">run-20261219-162657</td><td class="nw">–</td></tr>
+<tr><td>AC-7</td><td>TVP-011</td><td><a href="evidence/all-cases/TC-011/README.md">TC-011</a> Endpoint giỏ, đơn từ chối request không token và token bị sửa chữ ký</td><td>Error Guessing</td><td>automatable</td><td class="ng">Failed (bug đã biết)</td><td class="nw">run-20261219-162657</td><td class="nw"><a href="defects.md#bug-04-lịch-sử-đơn-gọi-không-token-trả-500-kèm-stack-trace-của-server">BUG-04</a></td></tr>
+<tr><td>AC-8</td><td>TVP-012</td><td>TC-012 Quét thụ động ZAP baseline toàn ứng dụng, xác minh cảnh báo Medium trở lên</td><td>Error Guessing</td><td>semi-auto</td><td class="ok">Passed (tự động: Not run · tay: Passed)</td><td class="nw">manual-20261219-161543</td><td class="nw">–</td></tr>
+</table></div>
+<h2>Viewpoint ngoài phạm vi</h2><div class="wrap"><table><tr><th>Viewpoint</th><th>AC</th><th>Nội dung</th><th>Nguồn quyết định</th></tr>
+<tr><td>TVP-013</td><td>-</td><td>API5:2023: vai quản trị, kế toán dùng được chức năng của mình (ô allowed của vai đặc quyền)</td><td>Q2</td></tr>
+<tr><td>TVP-014</td><td>-</td><td>API4:2023: giới hạn tốc độ, tiêu thụ tài nguyên của API giỏ</td><td>RN-02</td></tr>
+<tr><td>TVP-015</td><td>-</td><td>WSTG-ERRH-01 (v4.2): trang lỗi 401 nêu tên lỗi của thư viện xác thực</td><td>O-04</td></tr>
+<tr><td>TVP-016</td><td>-</td><td>WSTG-CRYP-03 (v4.2): dữ liệu nhạy cảm qua kênh không mã hoá; đích chỉ có http</td><td>intake.md mục 5</td></tr>
+</table></div></body></html>
