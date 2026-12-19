@@ -1,9 +1,9 @@
 # TC-005 A cannot delete an item of B (API1:2023, WSTG-ATHZ-04)
 
-- **Kết quả**: ❌ Failed
+- **Kết quả**: ❌ Failed · Bug: BUG-02
 - **Nhóm**: juice-shop-basket-authz-api @security
-- **Tags**: @security
-- **Thời điểm**: 2026-12-19T16:18:34.885Z
+- **Tags**: @security @BUG-02
+- **Thời điểm**: 2026-12-19T16:24:55.232Z
 - **Video**: (chỉ quay video cho test có bug hoặc kết quả bất thường)
 
 | Bước | Thao tác | Cần xem | Ảnh |

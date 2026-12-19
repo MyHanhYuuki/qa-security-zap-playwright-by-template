@@ -1,9 +1,9 @@
 # TC-011 basket and order endpoints refuse a missing or forged token (WSTG-ATHZ-02)
 
-- **Kết quả**: ❌ Failed
+- **Kết quả**: ❌ Failed · Bug: BUG-04
 - **Nhóm**: juice-shop-basket-authz-api @security
-- **Tags**: @security
-- **Thời điểm**: 2026-12-19T16:18:47.930Z
+- **Tags**: @security @BUG-04
+- **Thời điểm**: 2026-12-19T16:25:05.520Z
 - **Video**: (chỉ quay video cho test có bug hoặc kết quả bất thường)
 
 | Bước | Thao tác | Cần xem | Ảnh |

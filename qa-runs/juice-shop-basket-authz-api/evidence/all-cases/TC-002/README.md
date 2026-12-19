@@ -1,9 +1,9 @@
 # TC-002 A cannot read a basket item of B (API1:2023, WSTG-ATHZ-04)
 
-- **Kết quả**: ❌ Failed
+- **Kết quả**: ❌ Failed · Bug: BUG-01
 - **Nhóm**: juice-shop-basket-authz-api @security
-- **Tags**: @security
-- **Thời điểm**: 2026-12-19T16:18:28.146Z
+- **Tags**: @security @BUG-01
+- **Thời điểm**: 2026-12-19T16:24:50.193Z
 - **Video**: (chỉ quay video cho test có bug hoặc kết quả bất thường)
 
 | Bước | Thao tác | Cần xem | Ảnh |
