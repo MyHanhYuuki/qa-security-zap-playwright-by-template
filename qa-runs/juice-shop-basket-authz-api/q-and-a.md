@@ -4,7 +4,7 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời �
 
 - **Chốt HITL #0**: ủy quyền cho orchestrator, xem bảng Cổng ủy quyền
 - **Chốt HITL #1**: ủy quyền cho orchestrator, xem bảng Cổng ủy quyền
-- **Tổng hợp**: 11 câu (blocking: Q1, Q2, Q4, Q5, Q6, Q7, Q8, Q9, Q10) · Answered 11 · Open 0
+- **Tổng hợp**: 12 câu (blocking: Q1, Q2, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q12) · Answered 12 · Open 0
 
 ## Tiếp nhận (HITL #0)
 
@@ -37,11 +37,23 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời �
 |---|---|---|---|---|---|---|
 | Q11 | Cảnh báo quét thụ động về tiêu đề HTTP (CSP, COOP, COEP, CORS) không vi phạm câu SR nào của feature. Xử lý thế nào? | O-07; AC-8; `security-requirements.md` mục "Ngoài phạm vi" | Xác minh từng cảnh báo, ghi kết luận ở `alerts.csv`; cảnh báo đúng mà không vi phạm SR ghi nhãn `spec-gap`, đưa vào `improvements.md`, không thành bug của feature | Đồng ý đề xuất | Answered | phân loại kết quả |
 
+## Sau HITL #1
+
+### Câu hỏi blocking
+| # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
+|---|---|---|---|---|---|---|
+| Q12 | Lần chạy thử của bước 3: gọi chức năng xem mọi đơn không token trả 403 (TC-009 bước 1 mong 401); gọi `GET /rest/order-history` không token trả 500 kèm stack trace (TC-011). SR-09 ghi "trả 401", hẹp hơn nguyên tắc của Q7 (từ chối là 401 hoặc 403). Sửa SR-09 thế nào? | TC-009, TC-011; SR-09; Q7 | SR-09: không token hay token sửa chữ ký bị từ chối bằng 401 hoặc 403, không trả 5xx, không lộ stack trace. Phản hồi 500 kèm stack trace vẫn vi phạm SR-09 | Đồng ý đề xuất | Answered | oracle |
+
+### Câu hỏi non-blocking
+| # | Câu hỏi | Context | Đề xuất | Trả lời | Trạng thái | Ảnh hưởng tới test |
+|---|---|---|---|---|---|---|
+
 ## Cổng ủy quyền
 | Cổng | Người được ủy quyền | Phạm vi | Ngày ủy quyền | Hạn xác nhận | Ngày xác nhận của chủ đồ án |
 |---|---|---|---|---|---|
 | HITL #0 | orchestrator (agent AI) | Phạm vi, đích, RoE (chỉ 127.0.0.1:3000, quét thụ động, khung giờ, giới hạn request), trả lời Q1 → Q6 | 2026-12-19 | 2026-12-26 | |
 | HITL #1 | orchestrator (agent AI) | Trả lời Q7 → Q11; duyệt `security-requirements.md` (SR-01 → SR-09), requirement 8 AC, kế hoạch test bản 1.0 | 2026-12-19 | 2026-12-26 | |
+| HITL #1 (bổ sung 1) | orchestrator (agent AI) | Trả lời Q12: sửa SR-09, AC-7 và expected của TC-009, TC-011 trước lần chạy chính thức | 2026-12-19 | 2026-12-26 | |
 | HITL #2 | orchestrator (agent AI) | Duyệt 12 TC (`status = approved`), ma trận phân quyền 22 ô, payload PL-01 → PL-05; không có kế hoạch quét chủ động (Q1) | 2026-12-19 | 2026-12-26 | |
 
 Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này cho orchestrator; các quyết định trên được chủ đồ án xem lại và xác nhận sau đợt chạy bằng cách điền cột "Ngày xác nhận của chủ đồ án".
@@ -52,3 +64,4 @@ Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này 
 | 2026-12-19 | Tạo phiếu, mục "Tiếp nhận" Q1 → Q6, trả lời theo ủy quyền | Bước `[0a]`, HITL #0 |
 | 2026-12-19 | Thêm mục "Bước 1" Q7 → Q11, trả lời theo ủy quyền | Bước 1, HITL #1 |
 | 2026-12-19 | Thêm dòng HITL #2 vào bảng Cổng ủy quyền | Bước 2, HITL #2 |
+| 2026-12-19 | Thêm mục "Sau HITL #1" với Q12 | Lần chạy thử của bước 3 |

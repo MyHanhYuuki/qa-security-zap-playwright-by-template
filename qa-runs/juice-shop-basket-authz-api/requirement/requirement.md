@@ -37,7 +37,7 @@ Danh sách lấy từ mã phía trình duyệt mà ứng dụng gửi cho mọi 
 - **AC-4**: Chỉ chủ giỏ thanh toán được giỏ của mình; thanh toán giỏ của người khác bị từ chối, giỏ của người kia không đổi và không có đơn mới cho người kia (SR-06).
 - **AC-5**: Lịch sử đơn của một người dùng chỉ chứa đơn của chính người đó (SR-07).
 - **AC-6**: Tài khoản khách hàng không gọi được chức năng quản lý đơn: xem mọi đơn và đổi trạng thái giao hàng bị từ chối (403) và trạng thái đơn không đổi (SR-08).
-- **AC-7**: Request tới endpoint giỏ hàng, đơn hàng không có token hoặc có token bị sửa chữ ký bị từ chối (401) (SR-09).
+- **AC-7**: Request tới endpoint giỏ hàng, đơn hàng không có token hoặc có token bị sửa chữ ký bị từ chối (401 hoặc 403), không trả lỗi 5xx và không lộ stack trace (SR-09, Q12).
 - **AC-8**: Lần quét thụ động (ZAP baseline) của ứng dụng không có cảnh báo mức High; mọi cảnh báo mức Medium trở lên có kết luận đã xác minh (dương tính thật, dương tính giả hay câu hỏi mới) trước HITL #3 (SEC-05, `../alerts.csv`).
 
 ## Tài khoản test
@@ -60,3 +60,4 @@ Hai khách hàng A và B tự đăng ký qua `POST /api/Users` mỗi lần chạ
 | Ngày | Thay đổi | Lý do |
 |---|---|---|
 | 2026-12-19 | Tạo ticket, 8 AC | Bước 1, sau khám phá E-01, E-02 |
+| 2026-12-19 | AC-7: từ chối là 401 hoặc 403, không 5xx, không stack trace | Q12 |

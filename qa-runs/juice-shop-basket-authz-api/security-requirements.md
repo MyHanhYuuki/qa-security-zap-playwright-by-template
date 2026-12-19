@@ -19,7 +19,7 @@ Câu yêu cầu bảo mật kiểm được của nhóm API giỏ hàng và đơ
 | SR-06 | Chỉ chủ giỏ thanh toán được giỏ: `POST /rest/basket/{id}/checkout` với giỏ của người khác bị từ chối; giỏ đó giữ nguyên mục, không có đơn mới trong lịch sử của ai | `POST /rest/basket/{id}/checkout` | API1:2023; WSTG-ATHZ-04 | AC-4 |
 | SR-07 | Lịch sử đơn chỉ chứa đơn của người gọi: `GET /rest/order-history` của B không chứa đơn của A | `GET /rest/order-history` | API1:2023 | AC-5 |
 | SR-08 | Chức năng quản lý đơn chỉ cho vai quản lý: khách hàng gọi `GET /rest/order-history/orders` và `PUT /rest/order-history/{id}/delivery-status` nhận 403; không nhận đơn của người khác; trạng thái giao hàng không đổi | `/rest/order-history/orders`, `/rest/order-history/{id}/delivery-status` | API5:2023; WSTG-ATHZ-02 | AC-6 |
-| SR-09 | Endpoint giỏ, đơn cần phiên hợp lệ: không token hoặc token bị sửa chữ ký trả 401 | mọi endpoint ở trên | WSTG-ATHZ-02 | AC-7 |
+| SR-09 | Endpoint giỏ, đơn cần phiên hợp lệ: không token hoặc token bị sửa chữ ký bị từ chối bằng 401 hoặc 403 (Q12), không trả lỗi 5xx, không lộ stack trace | mọi endpoint ở trên | WSTG-ATHZ-02 | AC-7 |
 
 ## Ngoài phạm vi
 
@@ -36,3 +36,4 @@ Câu yêu cầu bảo mật kiểm được của nhóm API giỏ hàng và đơ
 | Ngày | Thay đổi | Lý do |
 |---|---|---|
 | 2026-12-19 | Tạo SR-01 → SR-09, duyệt ở HITL #1 theo ủy quyền | Bước 1 |
+| 2026-12-19 | SR-09: từ chối là 401 hoặc 403, thêm "không 5xx, không stack trace" | Q12, HITL #1 (bổ sung 1) sau lần chạy thử của bước 3 |
