@@ -132,6 +132,14 @@ Chi tiết: `docs/test-completion-report-20261219.md`; `qa-runs/juice-shop-baske
 
 Kết quả chạy ghi vào `qa-runs/juice-shop-basket-authz-api/run-results/`.
 
+### Kiểm tra tự động (CI)
+
+Workflow `.github/workflows/checks.yml` chạy ở mỗi lần push lên `main` và mỗi pull request.
+
+- **Kiểm**: `typecheck`, `lint`, `test:unit`, `check:docs`; `rtm` dựng lại từ kết quả lần chạy chính thức đã commit và phải khớp bản trong `qa-runs/`.
+- **Không kiểm**: test tới Juice Shop; kết quả đó là của lần chạy chính thức cục bộ.
+- **Bảng tóm tắt**: lấy từ kết quả thật của từng bước.
+
 ## Bản đồ repo
 
 | Đường dẫn | Nội dung |
@@ -172,3 +180,4 @@ OWASP Juice Shop phát hành theo giấy phép MIT; ZAP theo giấy phép Apache
 | 2026-12-19 | Tạo README của đồ án |
 | 2026-12-20 | Phạm vi: trỏ tới mục "Cải tiến trong tương lai" của báo cáo hoàn tất |
 | 2026-12-22 | Tiêu chí kết thúc: các cổng HITL đã được xác nhận, nhóm quy trình đạt |
+| 2026-12-22 | Thêm mục "Kiểm tra tự động (CI)" |

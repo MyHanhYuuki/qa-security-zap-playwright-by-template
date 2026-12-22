@@ -1,0 +1,55 @@
+# Kiểm tra không cần hệ thống được test: kiểu, lint, test đơn vị, tài liệu,
+# RTM dựng lại từ kết quả lần chạy chính thức đã commit. Không chạy test tới đích.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: typecheck
+        run: npm run typecheck
+      - id: lint
+        if: always() && steps.typecheck.conclusion != 'skipped'
+        run: npm run lint
+      - id: unit
+        if: always() && steps.typecheck.conclusion != 'skipped'
+        run: npm run test:unit
+      - id: docs
+        if: always() && steps.typecheck.conclusion != 'skipped'
+        run: npm run check:docs
+      - id: rtm
+        if: always() && steps.typecheck.conclusion != 'skipped'
+        name: rtm (khớp bản đã commit)
+        run: |
+          npm run rtm
+          git diff --exit-code -- qa-runs
+      - name: Tóm tắt
+        if: always()
+        run: |
+          {
+            echo "| Kiểm | Kết quả |"
+            echo "|---|---|"
+            echo "| typecheck | ${{ steps.typecheck.outcome }} |"
+            echo "| lint | ${{ steps.lint.outcome }} |"
+            echo "| test:unit | ${{ steps.unit.outcome }} |"
+            echo "| check:docs | ${{ steps.docs.outcome }} |"
+            echo "| rtm khớp bản đã commit | ${{ steps.rtm.outcome }} |"
+            echo ""
+            echo "Không chạy test tới hệ thống được test; kết quả đó ở lần chạy chính thức đã commit trong \`qa-runs/\`."
+          } >> "$GITHUB_STEP_SUMMARY"

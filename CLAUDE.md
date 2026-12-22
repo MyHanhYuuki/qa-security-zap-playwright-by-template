@@ -45,4 +45,4 @@ Theo `docs/qa-kit/rules-core.md` C-24 đến C-34 (ngôn ngữ tài liệu: ti�
 ## Git
 - Hỏi chủ đồ án trước mỗi push (C-35); commit cục bộ ở các mốc.
 - Tác giả commit: `MyHanhYuuki <87911349+MyHanhYuuki@users.noreply.github.com>` (git config của repo); không thêm dòng `Co-Authored-By` (C-37).
-- Nhánh chính: main; chưa có CI.
+- Nhánh chính: main; CI `.github/workflows/checks.yml` chạy kiểm tra không cần hệ thống được test (typecheck, lint, test đơn vị, `check:docs`, RTM khớp bản đã commit).

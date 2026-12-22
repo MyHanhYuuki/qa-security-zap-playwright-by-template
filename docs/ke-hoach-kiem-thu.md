@@ -61,7 +61,7 @@ Kế hoạch kiểm thử bảo mật phân quyền API giỏ hàng và đơn h�
 - **Bug đã biết**: test vẫn chạy mọi kiểm tra; lỗ hổng đã duyệt ở HITL #3 ghi ở `tests/security/known-vulns.ts` (loại `bug`, trỏ `BUG-xx`) và đóng bằng `gateThenFail` (PW-18), không `skip`.
 - **Tái hiện độc lập**: mỗi bug tái hiện một lần bằng script riêng (không dùng code test) trên container sạch; `defects.md` ghi lệnh `curl` tương đương để người đọc làm lại.
 - **Tự động hóa**: Playwright Test TypeScript, fixture `request` có chặn đích (C-47); typecheck và lint 0 error trước khi chạy.
-- **Chiến lược hồi quy theo CI**: chưa có CI; lần chạy chính thức chạy tay theo `README.md`.
+- **Chiến lược hồi quy theo CI**: CI (`.github/workflows/checks.yml`, thêm ngày 2026-12-22) chỉ chạy kiểm tra không cần hệ thống được test: typecheck, lint, test đơn vị, `check:docs`, RTM khớp bản đã commit; lần chạy chính thức tới Juice Shop chạy tay theo `README.md`.
 - **Lịch chạy**: quét thụ động chính thức → dựng lại container → test có chủ đích (một worker) → dựng lại container.
 - **Mã chuẩn và trang chính thức** (đọc 2026-12-19, SEC-10):
   - OWASP API Security Top 10 2023: https://owasp.org/API-Security/editions/2023/en/0x11-t10/ (API1, API3, API5 và trang chi tiết từng mục);
@@ -185,3 +185,4 @@ Quy tắc giao tiếp:
 | 2026-12-19 | Tạo kế hoạch bản 1.0, duyệt ở HITL #1 theo ủy quyền |
 | 2026-12-19 | Mục 5: ghi đúng cách tái hiện độc lập đã dùng (script riêng, lệnh `curl` tương đương trong bug report), theo review cuối C1 |
 | 2026-12-22 | Mục 11, rủi ro lộ token: thêm lần quét Gitleaks trên lịch sử git trước khi đóng đồ án |
+| 2026-12-22 | Mục 5: thêm CI chạy kiểm tra không cần hệ thống được test |

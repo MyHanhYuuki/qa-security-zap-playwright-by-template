@@ -31,7 +31,7 @@ Báo cáo đánh giá bảo mật một feature, phân quyền API giỏ hàng v
 - **Public reference build (Bản công khai để tham khảo)**: trang dự án https://owasp.org/www-project-juice-shop/ ; repo nguồn https://github.com/juice-shop/juice-shop (MIT)
 - **Test environment (Môi trường chạy test)**: container Docker cục bộ http://127.0.0.1:3000, ảnh `bkimminich/juice-shop@sha256:c8288fd8…abeef0d`; chạy cục bộ vì ứng dụng cố ý không an toàn và test có ghi dữ liệu (`docs/he-thong-duoc-test.md`)
 - Playwright Test 1.65, project `api` (không trình duyệt), một worker, không retry; ZAP `stable` ghim digest `d0fa70b1…c9437c`, Docker Desktop trên Windows
-- CI: chưa có
+- CI: chưa có lúc chạy; từ 2026-12-22 có CI chỉ chạy kiểm tra không cần hệ thống được test (`.github/workflows/checks.yml`)
 
 ## 3. Kết quả (Results)
 
@@ -130,3 +130,4 @@ Các hạng mục dưới đây nằm ngoài phạm vi đợt này (mục 1) và
 | 2026-12-19 | Tạo báo cáo |
 | 2026-12-20 | Thêm mục 9 "Cải tiến trong tương lai": kiểm vai quản trị, kế toán và quét chủ động ngắn; mục 8 trỏ tới mục 9 |
 | 2026-12-22 | Mục 6: ghi kết quả quét Gitleaks trên lịch sử git; các cổng HITL đã được xác nhận |
+| 2026-12-22 | Mục 2: ghi CI thêm sau đợt chạy |
