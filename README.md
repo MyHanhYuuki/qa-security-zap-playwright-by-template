@@ -81,7 +81,7 @@ Lần chạy chính thức làm gốc ma trận truy vết: `run-20261219-162657
 - BUG-04 do test có chủ đích tìm ra; quy tắc "Application Error Disclosure" của quét thụ động báo đạt dù có trang lỗi lộ stack trace.
 - Juice Shop không có đội sửa, nên bug giữ trạng thái `Deferred`.
 
-**Tiêu chí kết thúc** (`docs/ke-hoach-kiem-thu.md` mục 7): nhóm quy trình đạt, trừ một điều kiện: các quyết định ở cổng duyệt HITL #0 → #3 được đưa ra theo ủy quyền và chưa có ngày xác nhận của chủ đồ án (`q-and-a.md`, bảng "Cổng ủy quyền").
+**Tiêu chí kết thúc** (`docs/ke-hoach-kiem-thu.md` mục 7): nhóm quy trình đạt. Các quyết định ở cổng duyệt HITL #0 → #3 đưa ra theo ủy quyền đã được xác nhận ngày 2026-12-22 (`q-and-a.md`, mục "Căn cứ xác nhận").
 
 Chi tiết: `docs/test-completion-report-20261219.md`; `qa-runs/juice-shop-basket-authz-api/triage.md`, `defects.md`, `rtm.md`.
 
@@ -171,3 +171,4 @@ OWASP Juice Shop phát hành theo giấy phép MIT; ZAP theo giấy phép Apache
 |---|---|
 | 2026-12-19 | Tạo README của đồ án |
 | 2026-12-20 | Phạm vi: trỏ tới mục "Cải tiến trong tương lai" của báo cáo hoàn tất |
+| 2026-12-22 | Tiêu chí kết thúc: các cổng HITL đã được xác nhận, nhóm quy trình đạt |

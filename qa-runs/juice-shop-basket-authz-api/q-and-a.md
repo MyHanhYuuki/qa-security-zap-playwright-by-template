@@ -51,13 +51,24 @@ Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời �
 ## Cổng ủy quyền
 | Cổng | Người được ủy quyền | Phạm vi | Ngày ủy quyền | Hạn xác nhận | Ngày xác nhận của chủ đồ án |
 |---|---|---|---|---|---|
-| HITL #0 | orchestrator (agent AI) | Phạm vi, đích, RoE (chỉ 127.0.0.1:3000, quét thụ động, khung giờ, giới hạn request), trả lời Q1 → Q6 | 2026-12-19 | 2026-12-26 | |
-| HITL #1 | orchestrator (agent AI) | Trả lời Q7 → Q11; duyệt `security-requirements.md` (SR-01 → SR-09), requirement 8 AC, kế hoạch test bản 1.0 | 2026-12-19 | 2026-12-26 | |
-| HITL #1 (bổ sung 1) | orchestrator (agent AI) | Trả lời Q12: sửa SR-09, AC-7 và expected của TC-009, TC-011 trước lần chạy chính thức | 2026-12-19 | 2026-12-26 | |
-| HITL #2 | orchestrator (agent AI) | Duyệt 12 TC (`status = approved`), ma trận phân quyền 22 ô, payload PL-01 → PL-05; không có kế hoạch quét chủ động (Q1) | 2026-12-19 | 2026-12-26 | |
-| HITL #3 | orchestrator (agent AI) | Duyệt BUG-01 → BUG-04 (severity, priority, trạng thái `Deferred`); ALR-001 → ALR-004 không thành bug (Q11); không thêm dòng IGNORE (`triage.md` mục "Quyết định HITL #3") | 2026-12-19 | 2026-12-26 | |
+| HITL #0 | orchestrator (agent AI) | Phạm vi, đích, RoE (chỉ 127.0.0.1:3000, quét thụ động, khung giờ, giới hạn request), trả lời Q1 → Q6 | 2026-12-19 | 2026-12-26 || 2026-12-22 (chủ đồ án giao PM, QA xác nhận) |
+| HITL #1 | orchestrator (agent AI) | Trả lời Q7 → Q11; duyệt `security-requirements.md` (SR-01 → SR-09), requirement 8 AC, kế hoạch test bản 1.0 | 2026-12-19 | 2026-12-26 || 2026-12-22 (chủ đồ án giao PM, QA xác nhận) |
+| HITL #1 (bổ sung 1) | orchestrator (agent AI) | Trả lời Q12: sửa SR-09, AC-7 và expected của TC-009, TC-011 trước lần chạy chính thức | 2026-12-19 | 2026-12-26 || 2026-12-22 (chủ đồ án giao PM, QA xác nhận) |
+| HITL #2 | orchestrator (agent AI) | Duyệt 12 TC (`status = approved`), ma trận phân quyền 22 ô, payload PL-01 → PL-05; không có kế hoạch quét chủ động (Q1) | 2026-12-19 | 2026-12-26 || 2026-12-22 (chủ đồ án giao PM, QA xác nhận) |
+| HITL #3 | orchestrator (agent AI) | Duyệt BUG-01 → BUG-04 (severity, priority, trạng thái `Deferred`); ALR-001 → ALR-004 không thành bug (Q11); không thêm dòng IGNORE (`triage.md` mục "Quyết định HITL #3") | 2026-12-19 | 2026-12-26 || 2026-12-22 (chủ đồ án giao PM, QA xác nhận) |
 
 Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này cho orchestrator; các quyết định trên được chủ đồ án xem lại và xác nhận sau đợt chạy bằng cách điền cột "Ngày xác nhận của chủ đồ án".
+
+### Căn cứ xác nhận (2026-12-22)
+Chủ đồ án giao project-manager và qa-reviewer xem lại năm dòng trên thay mình; hai vai cùng xác nhận, không đổi quyết định nào.
+
+| Cổng | Căn cứ |
+|---|---|
+| HITL #0 | Đích, RoE và câu trả lời Q1 → Q6 khớp `intake.md` và kế hoạch test mục 3, 11. Request `GET /rest/admin/application-version` gửi trước mốc chốt (`docs/ai-log.md` #2) được chấp nhận: chỉ đọc, tới đích cục bộ đã nêu trong lời yêu cầu, không ảnh hưởng kết quả; kit đã sửa thứ tự này cho đồ án sau |
+| HITL #1 | SR-01 → SR-09 và 8 AC trỏ được tới quan sát O-xx và mã chuẩn; review bước 1 không còn mục Phải sửa |
+| HITL #1 (bổ sung 1) | Q12 nới SR-09 về đúng nguyên tắc đã duyệt ở Q7, trước lần chạy chính thức; không đổi expected sau khi thấy kết quả chính thức |
+| HITL #2 | 12 TC phủ 8 AC; 22 ô ma trận phân quyền có TC hoặc lý do; không quét chủ động, đúng RoE |
+| HITL #3 | Severity đúng bảng ở kế hoạch test mục 5.1: BUG-02, BUG-03 Critical (đổi số tăng dần là đủ), BUG-01 High (đọc dữ liệu người khác), BUG-04 Medium (stack trace lộ đường dẫn mã nguồn và số dòng, nhiều hơn ví dụ Low "trang lỗi nêu tên thư viện"); priority P1, P1, P1, P2 theo mục 5.1; `Deferred` đúng vì hệ thống không có đội sửa |
 
 ## Lịch sử thay đổi
 | Ngày | Thay đổi | Lý do |
@@ -67,3 +78,4 @@ Chủ đồ án đã ủy quyền mọi cổng HITL #0 → #3 của đợt này 
 | 2026-12-19 | Thêm dòng HITL #2 vào bảng Cổng ủy quyền | Bước 2, HITL #2 |
 | 2026-12-19 | Thêm mục "Sau HITL #1" với Q12 | Lần chạy thử của bước 3 |
 | 2026-12-19 | Thêm dòng HITL #3 vào bảng Cổng ủy quyền | Bước 4, 4z, HITL #3 |
+| 2026-12-22 | Điền ngày xác nhận cho năm dòng của bảng Cổng ủy quyền, thêm mục "Căn cứ xác nhận" | Chủ đồ án giao project-manager, qa-reviewer xác nhận |

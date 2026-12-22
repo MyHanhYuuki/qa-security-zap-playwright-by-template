@@ -62,5 +62,5 @@ Không có.
 
 | # | Xử lý | Ở đâu |
 |---|---|---|
-| B1 | Nêu ở báo cáo hoàn tất và README; chờ chủ đồ án | `q-and-a.md` |
+| B1 | Nêu ở báo cáo hoàn tất và README; ngày 2026-12-22 chủ đồ án giao project-manager, qa-reviewer xác nhận năm dòng, không đổi quyết định | `q-and-a.md` mục "Căn cứ xác nhận" |
 | C1 | Đã sửa | `docs/ke-hoach-kiem-thu.md` mục 5 |

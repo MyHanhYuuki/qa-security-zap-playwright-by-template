@@ -15,6 +15,8 @@ Nhật ký dùng AI của đồ án: AI đã làm gì, sai ở đâu, người k
 | 4 | 2026-12-19 | Viết code test (bước 3) | Viết 11 test Playwright ba lớp | Mong đợi "không token: 401" của TC-009 hẹp hơn nguyên tắc đã duyệt ở Q7 (từ chối là 401 hoặc 403); ca token giả bản đầu đổi ký tự cuối của chữ ký, có thể vẫn là token hợp lệ | Lần chạy thử và review script-gen phát hiện; sửa SR-09, AC-7, TC-009, TC-011 qua Q12 trước lần chạy chính thức; token giả đổi ký tự ở giữa |
 | 5 | 2026-12-19 | Lần chạy chính thức | Chạy test, quét, phân loại, tái hiện độc lập | Lần chạy thứ hai thiếu cờ `--include-full` nên không làm gốc RTM được, phải chạy lần thứ ba | Ghi ở `triage.md`; lệnh trong `CLAUDE.md`, `README.md` có cờ |
 | 6 | 2026-12-19 | Bug report | Viết BUG-01 → BUG-04 | Tần suất ghi 3/3 trong khi có 4 lần thấy lỗi | Review defects phát hiện, đã sửa |
+| 7 | 2026-12-22 | Quét bí mật trước khi đóng đồ án (SEC-14) | Chạy Gitleaks 8.30.1 bằng ảnh Docker ghim digest, chế độ che giá trị (`--redact`), trên lịch sử git (8 commit) và cây thư mục | Không phát hiện bí mật | Kết quả ghi ở báo cáo hoàn tất mục 6 và kế hoạch mục 11 |
+| 8 | 2026-12-22 | Xác nhận các cổng HITL #0 → #3 | project-manager và qa-reviewer xem lại năm quyết định theo ủy quyền, đối chiếu kế hoạch test, review và bug report | Request trước mốc HITL #0 (#2) được chấp nhận, không đổi quyết định nào | Chủ đồ án giao hai vai xác nhận; căn cứ ở `q-and-a.md` |
 
 ## Chi tiết
 
@@ -32,3 +34,4 @@ Nhật ký dùng AI của đồ án: AI đã làm gì, sai ở đâu, người k
 |---|---|
 | 2026-12-19 | Tạo nhật ký với mục #1 → #3 |
 | 2026-12-19 | Thêm mục #4 → #6 từ các review bước 3, 4, 6 |
+| 2026-12-22 | Thêm mục #7 (quét Gitleaks), #8 (xác nhận các cổng HITL) |

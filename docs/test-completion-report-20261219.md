@@ -14,7 +14,7 @@ Báo cáo đánh giá bảo mật một feature, phân quyền API giỏ hàng v
 - **Phần đúng**: thêm mục vào giỏ người khác, chuyển mục bằng thuộc tính `BasketId` (`API3:2023`), lịch sử đơn và hai chức năng quản lý đơn (`API5:2023`) đều từ chối đúng.
 - **Phát hiện ngoài dự kiến**: `GET /rest/order-history` không token trả 500 kèm stack trace (BUG-04); quét thụ động không bắt được lỗi này.
 - **Rủi ro còn lại, phần chưa kiểm**: vai quản trị, kế toán không có tài khoản nên chỉ kiểm chiều "khách hàng bị từ chối"; không quét chủ động; mục 6.
-- **Tiêu chí kết thúc nhóm 1**: chưa đạt chỉ vì bảng "Cổng ủy quyền" chưa có ngày xác nhận của chủ đồ án (mục 6); mọi dòng khác đạt.
+- **Tiêu chí kết thúc nhóm 1**: đạt. Dòng cuối cùng, bảng "Cổng ủy quyền", được xác nhận ngày 2026-12-22 (mục 6).
 
 ## 1. Phạm vi (Scope)
 
@@ -90,8 +90,8 @@ Bảng phủ chuẩn (mã chuẩn × TC × kết quả), lấy từ cột `tags`
 - Lần quét thụ động không có bằng chứng ZAP không gọi ra ngoài (kiểm tra cập nhật); container chạy với mạng mặc định (review executor-zap D2).
 - Spider mở vài file trong `/ftp` của ứng dụng (khu vực liên quan tới thử thách); đồ án không đọc nội dung (SEC-15).
 - Bằng chứng của test API là lỗi assertion và annotation trong file kết quả; thư mục evidence không có request, response từng bước. Lệnh tái hiện ở `defects.md` bù cho phần này.
-- Chưa có công cụ quét bí mật (Gitleaks); trước mỗi commit chỉ quét chuỗi theo mẫu.
-- Các quyết định HITL #0 → #3 do orchestrator đưa ra theo ủy quyền, chưa có ngày xác nhận của chủ đồ án.
+- Quét bí mật (SEC-14): trong đợt chạy chỉ quét chuỗi theo mẫu trước mỗi commit; ngày 2026-12-22 quét thêm bằng Gitleaks 8.30.1 (ảnh Docker ghim digest) trên toàn bộ lịch sử git và cây thư mục, không phát hiện bí mật (`docs/ai-log.md` #7).
+- Các quyết định HITL #0 → #3 do orchestrator đưa ra theo ủy quyền; ngày 2026-12-22 chủ đồ án giao project-manager và qa-reviewer xem lại, cả năm dòng được xác nhận, không đổi quyết định (`q-and-a.md` mục "Căn cứ xác nhận").
 
 ## 7. Bài học (Lessons learned)
 
@@ -116,7 +116,7 @@ Các hạng mục dưới đây nằm ngoài phạm vi đợt này (mục 1) và
 
 ## Phụ lục cho đội AI agent
 
-- Bảng chạy tiếp: `docs/qa-kit/pipeline-security-web-api.md` mục 8.2; feature đã qua bước 8, chờ chủ đồ án xác nhận bảng "Cổng ủy quyền".
+- Bảng chạy tiếp: `docs/qa-kit/pipeline-security-web-api.md` mục 8.2; feature đã đóng; bảng "Cổng ủy quyền" đã xác nhận ngày 2026-12-22.
 - Số `BUG-xx` trống tiếp theo: BUG-05.
 
 ## Notes (Ghi chú)
@@ -129,3 +129,4 @@ Các hạng mục dưới đây nằm ngoài phạm vi đợt này (mục 1) và
 |---|---|
 | 2026-12-19 | Tạo báo cáo |
 | 2026-12-20 | Thêm mục 9 "Cải tiến trong tương lai": kiểm vai quản trị, kế toán và quét chủ động ngắn; mục 8 trỏ tới mục 9 |
+| 2026-12-22 | Mục 6: ghi kết quả quét Gitleaks trên lịch sử git; các cổng HITL đã được xác nhận |

@@ -171,7 +171,7 @@ Quy tắc giao tiếp:
 | AI biết sẵn lời giải thử thách của Juice Shop từ dữ liệu huấn luyện, oracle mất độc lập | Expected lấy từ SR đã duyệt; endpoint chỉ từ mã phía trình duyệt và khám phá hợp lệ; review soát CK-SEC-08 |
 | Test ghi dữ liệu làm bẩn đích, kết quả lần sau sai | Dựng lại container trước mỗi lần chạy chính thức, kiểm digest |
 | Tag `latest` đổi ảnh | Kiểm digest sau mỗi lần dựng lại; khác thì HITL #0 bổ sung |
-| Bằng chứng lộ token | Không in token; kiểm riêng tư bằng `check:docs` và quét chuỗi trước commit (chưa có Gitleaks) |
+| Bằng chứng lộ token | Không in token; kiểm riêng tư bằng `check:docs` và quét chuỗi trước commit; quét bí mật bằng Gitleaks (ảnh Docker ghim digest) trên toàn bộ lịch sử git trước khi đóng đồ án (SEC-14) |
 | Quyết định ủy quyền chưa qua người | Bảng Cổng ủy quyền có hạn xác nhận; nêu ở báo cáo |
 
 ## 12. Câu hỏi mở và giả định
@@ -184,3 +184,4 @@ Quy tắc giao tiếp:
 |---|---|
 | 2026-12-19 | Tạo kế hoạch bản 1.0, duyệt ở HITL #1 theo ủy quyền |
 | 2026-12-19 | Mục 5: ghi đúng cách tái hiện độc lập đã dùng (script riêng, lệnh `curl` tương đương trong bug report), theo review cuối C1 |
+| 2026-12-22 | Mục 11, rủi ro lộ token: thêm lần quét Gitleaks trên lịch sử git trước khi đóng đồ án |
