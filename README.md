@@ -9,6 +9,15 @@
 - **Phiên bản kit**: qa-agent-kit v0.2.0-dev+494ad2f (nhãn do `kickoff-copy.mjs` in khi dựng đồ án), bản trước khi đưa các bài học của đồ án này về kit
 - **Cập nhật**: 2026-12-19
 
+## Summary (English)
+
+- **System under test**: OWASP Juice Shop 20.5.0, run locally with Docker, image pinned by digest
+- **Scope**: authorization of the basket and order API: 9 endpoints for basket, basket items, checkout and orders; 8 AC, 12 test cases; one ZAP passive scan of the whole application
+- **Outcome**: 6 Passed, 6 Failed due to 4 authorization bugs (2 Critical, 1 High, 1 Medium); 8 scanner alerts, none High
+- **Approach**: black-box dynamic security testing with Playwright and ZAP; the test basis is nine security requirements (`SR-01` → `SR-09`) mapped to OWASP API Security Top 10 2023 and OWASP WSTG v4.2; each test checks the status code and leaked data, the state re-read by the owner, and a positive control
+- **How to run**: section [Cách chạy](#cách-chạy) (in Vietnamese)
+- **Documents**: [test completion report](docs/test-completion-report-20261219.md), [test plan](docs/ke-hoach-kiem-thu.md), [bug reports](qa-runs/juice-shop-basket-authz-api/defects.md), [traceability matrix](qa-runs/juice-shop-basket-authz-api/rtm.md)
+
 ## Tóm tắt
 
 Đồ án chạy trọn quy trình kiểm thử bảo mật trên một tính năng: tiếp nhận và quy tắc tham gia (RoE, phạm vi được phép), mô hình đe doạ, câu yêu cầu bảo mật, ma trận phân quyền, test tự động, quét thụ động, phân loại kết quả, bug report, ma trận truy vết và báo cáo hoàn tất.
@@ -181,3 +190,4 @@ OWASP Juice Shop phát hành theo giấy phép MIT; ZAP theo giấy phép Apache
 | 2026-12-20 | Phạm vi: trỏ tới mục "Cải tiến trong tương lai" của báo cáo hoàn tất |
 | 2026-12-22 | Tiêu chí kết thúc: các cổng HITL đã được xác nhận, nhóm quy trình đạt |
 | 2026-12-22 | Thêm mục "Kiểm tra tự động (CI)" |
+| 2026-12-24 | Thêm mục Summary (English) |
